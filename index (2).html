@@ -1,0 +1,1157 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="بلاي ليست تفاعلية لتعلم المونتاج الاحترافي: 204 دروس ومشروعات في 27 مرحلة، تحديات يومية وأسبوعية، مؤقّت تركيز وفلاش كاردز.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230b1220'/%3E%3Cpath d='M38 28 L76 50 L38 72 Z' fill='%23ffd60a'/%3E%3C/svg%3E">
+<title>بلاي ليست تعلم المونتاج</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef2f5; --panel:#ffffff; --panel2:#f7fafb; --ink:#101826; --muted:#5b6b7c;
+  --line:#d8e2ea; --teal:#0d9488; --teal-soft:#ccfbf1; --yellow:#ffd60a; --yellow-ink:#3a3000;
+  --coral:#f43f5e; --violet:#7c5cff; --blue:#2563eb; --green:#16a34a;
+  --shadow:0 14px 34px rgba(16,24,38,.10); --radius:20px;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0a0f18; --panel:#121a28; --panel2:#0e1622; --ink:#eef4fa; --muted:#9db0c3;
+    --line:#243449; --teal:#2dd4bf; --teal-soft:#123b3a; --shadow:0 16px 38px rgba(0,0,0,.38);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:
+    radial-gradient(900px 480px at 85% -120px, rgba(45,212,191,.20), transparent 60%),
+    radial-gradient(800px 460px at 8% 240px, rgba(255,214,10,.14), transparent 60%),
+    var(--bg);
+  color:var(--ink); font-family:"IBM Plex Sans Arabic",system-ui,sans-serif; line-height:1.65;
+  padding-bottom:calc(84px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+}
+h1,h2,h3{font-family:Cairo,"IBM Plex Sans Arabic",sans-serif; line-height:1.25; margin:0}
+p{margin:0}
+a{color:var(--teal); text-decoration:none}
+button,input,select,textarea{font:inherit; color:inherit}
+button{cursor:pointer}
+.wrap{width:min(1180px,100% - 32px); margin-inline:auto}
+.mono{font-family:"JetBrains Mono",monospace; direction:ltr; unicode-bidi:embed}
+
+/* ---------- nav ---------- */
+.nav{
+  position:fixed; inset-inline:12px; bottom:calc(10px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+  z-index:60; display:flex; gap:4px; padding:6px; border:1px solid var(--line); border-radius:18px;
+  background:color-mix(in srgb, var(--panel) 88%, transparent); backdrop-filter:blur(14px); box-shadow:var(--shadow);
+}
+.nav a{
+  flex:1; min-height:48px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px;
+  border-radius:13px; color:var(--muted); font-size:.78rem; font-weight:700; padding:4px 2px;
+}
+.nav a .ic{font-size:1.05rem; line-height:1}
+.nav a.active{background:var(--ink); color:var(--bg)}
+@media(min-width:860px){
+  body{padding-bottom:40px}
+  .nav{inset-inline:auto; top:14px; bottom:auto; inset-inline-start:50%; transform:translateX(50%); width:min(680px,94vw)}
+  .nav a{flex-direction:row; gap:7px; min-height:44px; font-size:.92rem}
+}
+
+/* ---------- hero ---------- */
+.hero{padding:34px 0 8px}
+@media(min-width:860px){.hero{padding-top:104px}}
+.hero-grid{display:grid; gap:26px}
+@media(min-width:960px){.hero-grid{grid-template-columns:1.02fr .98fr; align-items:center}}
+.kicker{display:inline-flex; align-items:center; gap:8px; background:var(--teal-soft); color:var(--teal);
+  font-weight:800; font-size:.86rem; padding:5px 14px; border-radius:999px}
+.rec-dot{width:9px;height:9px;border-radius:50%;background:var(--coral);animation:blink 1.15s steps(2,start) infinite}
+@keyframes blink{50%{opacity:.15}}
+.hero h1{font-size:clamp(2.1rem,6.4vw,3.7rem); font-weight:900; margin:16px 0 12px}
+.hero h1 .hl{background:linear-gradient(transparent 58%, var(--yellow) 58%, var(--yellow) 94%, transparent 94%); padding-inline:4px; border-radius:4px}
+.hero .lead{color:var(--muted); font-size:1.08rem; max-width:56ch}
+.hero-actions{display:flex; flex-wrap:wrap; gap:10px; margin-top:22px}
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:48px; padding:10px 20px;
+  border-radius:14px; border:1px solid var(--line); background:var(--panel); color:var(--ink);
+  font-weight:800; transition:transform .15s ease, box-shadow .15s ease, background .15s ease;
+}
+.btn:hover{transform:translateY(-2px); box-shadow:var(--shadow)}
+.btn:active{transform:scale(.97)}
+.btn.primary{background:var(--yellow); color:var(--yellow-ink); border-color:transparent}
+.btn.teal{background:var(--teal); color:#fff; border-color:transparent}
+@media(prefers-color-scheme:dark){.btn.teal{color:#04211d}}
+.btn.small{min-height:42px; padding:7px 14px; font-size:.92rem; border-radius:11px}
+.btn[aria-pressed="true"]{background:var(--teal); color:#fff; border-color:transparent}
+@media(prefers-color-scheme:dark){.btn[aria-pressed="true"]{color:#04211d}}
+
+/* timeline mock */
+.timeline{
+  direction:ltr; background:#0b1220; color:#dbe7f5; border-radius:22px; padding:18px 18px 14px;
+  box-shadow:0 24px 50px rgba(4,10,24,.35); border:1px solid #22314d; position:relative; overflow:hidden;
+}
+.tl-head{display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; font-size:.85rem}
+.tl-head .tc{font-family:"JetBrains Mono",monospace; font-size:1.15rem; font-weight:700; color:var(--yellow)}
+.tl-head .rec{color:#ff6b81; font-weight:800; display:flex; gap:6px; align-items:center}
+.ruler{height:14px; border-bottom:1px solid #2a3c5c; margin-inline-start:44px; position:relative;
+  background:repeating-linear-gradient(90deg,#3b527a 0 1px,transparent 1px 44px)}
+.track{display:flex; align-items:center; gap:8px; margin-top:8px}
+.track .tlabel{width:36px; font-family:"JetBrains Mono",monospace; font-size:.72rem; color:#8fa8c8; text-align:right}
+.lane{flex:1; display:flex; gap:5px; height:34px; position:relative}
+.lane.audio{height:26px}
+.clip{border-radius:7px; padding:4px 9px; font-size:.72rem; font-weight:700; color:#08111f; white-space:nowrap;
+  overflow:hidden; display:flex; align-items:center; animation:clipIn .7s cubic-bezier(.2,1.4,.4,1) both}
+.clip.c-teal{background:linear-gradient(135deg,#2dd4bf,#0d9488)}
+.clip.c-yellow{background:linear-gradient(135deg,#ffe45c,#ffd60a)}
+.clip.c-violet{background:linear-gradient(135deg,#a78bfa,#7c5cff); color:#fff}
+.clip.c-coral{background:linear-gradient(135deg,#fb7185,#f43f5e); color:#fff}
+.clip.c-blue{background:linear-gradient(135deg,#60a5fa,#2563eb); color:#fff}
+@keyframes clipIn{from{transform:translateY(14px) scale(.92); opacity:0}}
+.wave{flex:1; display:flex; align-items:center; gap:2px; height:26px; overflow:hidden}
+.wave i{flex:1; background:#2dd4bf; border-radius:2px; min-height:3px; animation:wavePulse 1.6s ease-in-out infinite alternate}
+.wave.voice i{background:#ffd60a}
+@keyframes wavePulse{from{transform:scaleY(.55)}to{transform:scaleY(1)}}
+.playhead{position:absolute; top:52px; bottom:12px; width:2px; background:#ff3b57; z-index:3;
+  animation:playheadMove 14s linear infinite alternate; box-shadow:0 0 12px rgba(255,59,87,.8)}
+.playhead::before{content:""; position:absolute; top:-2px; left:-6px; border:7px solid transparent; border-top:9px solid #ff3b57}
+@keyframes playheadMove{from{left:66px}to{left:calc(100% - 24px)}}
+.keyframes{display:flex; gap:0; margin-inline-start:52px; margin-top:10px; position:relative; height:16px}
+.keyframes i{position:absolute; width:11px; height:11px; background:var(--yellow); transform:rotate(45deg);
+  animation:kfPop 2.4s ease-in-out infinite}
+@keyframes kfPop{0%,100%{transform:rotate(45deg) scale(1)}50%{transform:rotate(45deg) scale(1.45)}}
+.tl-foot{display:flex; justify-content:space-between; color:#8fa8c8; font-size:.78rem; margin-top:6px}
+
+/* marquee */
+.marquee{overflow:hidden; margin:30px 0 4px; border-block:1px dashed var(--line); padding:10px 0;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
+          mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marquee-track{display:flex; gap:34px; width:max-content; animation:marquee 30s linear infinite; font-family:Cairo,sans-serif; font-weight:800; color:var(--muted); white-space:nowrap}
+.marquee-track b{color:var(--teal)}
+@keyframes marquee{to{transform:translateX(50%)}}
+
+/* ---------- sections & cards ---------- */
+section{padding:38px 0 6px; scroll-margin-top:90px}
+.sec-head{display:flex; flex-wrap:wrap; align-items:end; justify-content:space-between; gap:10px; margin-bottom:18px}
+.sec-head h2{font-size:clamp(1.5rem,4vw,2.1rem); font-weight:900}
+.sec-head p{color:var(--muted); max-width:60ch}
+.card{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:20px; box-shadow:0 6px 20px rgba(16,24,38,.05)}
+.reveal{opacity:1}
+.reveal.visible{animation:revealIn .6s cubic-bezier(.2,1,.3,1)}
+@keyframes revealIn{from{transform:translateY(22px)}to{transform:none}}
+
+.stats{display:grid; grid-template-columns:repeat(2,1fr); gap:12px; margin-top:22px}
+@media(min-width:860px){.stats{grid-template-columns:repeat(4,1fr)}}
+.stat{background:var(--panel); border:1px solid var(--line); border-radius:18px; padding:16px}
+.stat .num{font-family:Cairo,sans-serif; font-size:1.9rem; font-weight:900; line-height:1.1}
+.stat .lbl{color:var(--muted); font-size:.9rem; font-weight:600}
+.level-card{display:flex; gap:18px; align-items:center; flex-wrap:wrap}
+.ring{width:112px; height:112px; border-radius:50%; display:grid; place-items:center; flex:none;
+  background:conic-gradient(var(--teal) calc(var(--p,0)*1%), var(--line) 0); transition:--p .8s ease}
+.ring>div{width:88px;height:88px;border-radius:50%;background:var(--panel);display:grid;place-items:center;text-align:center}
+.ring b{font-family:Cairo,sans-serif; font-size:1.5rem; line-height:1}
+.ring span{font-size:.72rem; color:var(--muted); font-weight:700}
+.bar{height:12px; background:var(--panel2); border:1px solid var(--line); border-radius:999px; overflow:hidden}
+.bar>i{display:block; height:100%; width:0; border-radius:999px;
+  background:repeating-linear-gradient(-45deg,var(--teal) 0 14px,#14b8a6 14px 28px);
+  transition:width .9s cubic-bezier(.2,1,.3,1)}
+.chip{display:inline-flex; align-items:center; gap:5px; font-size:.78rem; font-weight:800; padding:3px 11px;
+  border-radius:999px; background:var(--panel2); border:1px solid var(--line); color:var(--muted)}
+.chip.xp{background:var(--yellow); color:var(--yellow-ink); border-color:transparent}
+.chip.teal{background:var(--teal-soft); color:var(--teal); border-color:transparent}
+.chip.coral{background:rgba(244,63,94,.13); color:var(--coral); border-color:transparent}
+.chip.big{background:rgba(124,92,255,.15); color:var(--violet); border-color:transparent}
+.new-strip{display:grid; gap:14px; margin-bottom:16px; border-color:var(--yellow)}
+.new-strip h3{font-size:1.25rem; font-weight:900; margin:10px 0 6px}
+.new-strip p{color:var(--muted)}
+.new-strip-btns{display:flex; flex-wrap:wrap; gap:8px}
+
+.duo{display:grid; gap:14px; margin-top:14px}
+@media(min-width:860px){.duo{grid-template-columns:1fr 1fr}}
+.big-card{position:relative; overflow:hidden}
+.big-card::after{content:""; position:absolute; inset-inline-end:-34px; top:-34px; width:130px; height:130px;
+  border-radius:50%; background:radial-gradient(circle, rgba(255,214,10,.35), transparent 70%)}
+.big-card h3{font-size:1.3rem; font-weight:900; margin:10px 0 6px}
+.big-card .desc{color:var(--muted)}
+.big-card .row{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:14px}
+
+/* challenges */
+.ch-grid{display:grid; gap:12px}
+@media(min-width:640px){.ch-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1020px){.ch-grid{grid-template-columns:repeat(3,1fr)}}
+.challenge{display:flex; flex-direction:column; gap:8px; transition:transform .18s ease, border-color .18s ease}
+.challenge:hover{transform:translateY(-3px)}
+.challenge.done{border-color:var(--teal); background:linear-gradient(160deg,var(--panel),var(--teal-soft))}
+.challenge h3{font-size:1.08rem; font-weight:800}
+.challenge p{color:var(--muted); font-size:.94rem; flex:1}
+.challenge .row{display:flex; gap:7px; flex-wrap:wrap; align-items:center}
+.challenge .btn{margin-top:4px}
+
+/* focus tools */
+.tools{display:grid; gap:14px}
+@media(min-width:1020px){.tools{grid-template-columns:1fr 1fr 1fr}}
+.timer-face{display:grid; place-items:center; padding:8px 0 2px}
+.timer-ring{width:176px;height:176px}
+.timer-ring .track-c{stroke:var(--line)}
+.timer-ring .prog-c{stroke:var(--teal); stroke-linecap:round; transition:stroke-dashoffset .4s linear}
+.timer-time{font-family:"JetBrains Mono",monospace; font-size:2rem; font-weight:700; direction:ltr}
+.preset-row{display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin:12px 0}
+.preset-row .btn[aria-pressed="true"]{background:var(--ink); color:var(--bg)}
+.flash-wrap{perspective:1200px; margin-top:12px}
+.flashcard{position:relative; height:216px; transform-style:preserve-3d; transition:transform .65s cubic-bezier(.3,1.2,.4,1); cursor:pointer}
+.flashcard.flipped{transform:rotateY(180deg)}
+.flash-face{position:absolute; inset:0; backface-visibility:hidden; -webkit-backface-visibility:hidden;
+  border-radius:16px; padding:18px; display:flex; flex-direction:column; gap:8px; overflow:auto}
+.flash-front{background:linear-gradient(150deg,#0b1220,#17304a); color:#e8f2fb}
+.flash-back{background:linear-gradient(150deg,var(--yellow),#ffb703); color:#332a00; transform:rotateY(180deg)}
+.flash-face .q{font-family:Cairo,sans-serif; font-weight:900; font-size:1.15rem}
+.flash-face .hint{margin-top:auto; font-size:.85rem; opacity:.75; font-weight:700}
+.slot{min-height:118px; display:grid; place-items:center; text-align:center; border:2px dashed var(--line);
+  border-radius:16px; padding:16px; margin-top:12px; background:var(--panel2)}
+.slot .slot-title{font-family:Cairo,sans-serif; font-weight:900; font-size:1.18rem}
+.slot.spinning .slot-title{animation:slotBlur .12s linear infinite}
+@keyframes slotBlur{50%{opacity:.35; transform:translateY(3px)}}
+
+/* achievements */
+.badges{display:flex; gap:10px; flex-wrap:wrap}
+.badge{display:flex; align-items:center; gap:10px; border:1px solid var(--line); background:var(--panel);
+  border-radius:15px; padding:10px 15px 10px 12px; opacity:.45; filter:grayscale(1); transition:all .4s ease}
+.badge.unlocked{opacity:1; filter:none; border-color:var(--yellow); box-shadow:0 8px 22px rgba(255,214,10,.25)}
+.badge .medal{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:1.15rem;
+  background:var(--panel2); border:1px solid var(--line)}
+.badge.unlocked .medal{background:var(--yellow)}
+.badge b{display:block; font-size:.92rem; line-height:1.3}
+.badge span{font-size:.78rem; color:var(--muted)}
+
+/* lessons */
+.controls{display:grid; gap:10px; margin-bottom:16px}
+@media(min-width:860px){.controls{grid-template-columns:2fr 1.4fr 1fr 1fr 1fr}}
+.controls input,.controls select{
+  width:100%; min-height:50px; border:1px solid var(--line); border-radius:14px; background:var(--panel);
+  padding:10px 15px; font-weight:600;
+}
+.controls input:focus,.controls select:focus{outline:2px solid var(--teal); outline-offset:1px}
+.stage{margin-bottom:26px}
+.stage-head{display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin-bottom:12px}
+.stage-head h3{font-size:1.22rem; font-weight:900}
+.stage-head .bar{flex:1; min-width:120px; height:9px}
+.lessons{display:grid; gap:12px}
+@media(min-width:860px){.lessons{grid-template-columns:1fr 1fr}}
+.lesson{display:flex; flex-direction:column; gap:8px; padding:18px; transition:transform .18s ease, border-color .18s ease}
+.lesson:hover{transform:translateY(-2px)}
+.lesson.applied{border-color:var(--teal)}
+.lesson.flash{animation:flashCard 1.6s ease}
+@keyframes flashCard{0%,60%{box-shadow:0 0 0 4px var(--yellow)}100%{box-shadow:none}}
+.lesson .top{display:flex; gap:7px; flex-wrap:wrap; align-items:center}
+.lesson .creator{font-weight:800; color:var(--teal)}
+.lesson .meta{color:var(--muted); font-size:.86rem}
+.lesson h4{margin:0; font-family:Cairo,sans-serif; font-size:1.08rem; font-weight:800; line-height:1.45}
+.lesson h4 a{color:var(--ink)}
+.lesson h4 a:hover{color:var(--teal); text-decoration:underline}
+.lesson .note{color:var(--muted); font-size:.93rem}
+.practice{background:var(--panel2); border:1px dashed var(--line); border-radius:13px; padding:10px 13px; font-size:.94rem}
+.practice b{color:var(--teal)}
+.lesson .actions{display:flex; gap:8px; flex-wrap:wrap; margin-top:auto; padding-top:4px}
+.lesson details{margin-top:2px}
+.lesson summary{cursor:pointer; font-weight:700; color:var(--muted); min-height:36px; display:flex; align-items:center}
+.lesson textarea{width:100%; min-height:64px; border:1px solid var(--line); border-radius:12px; background:var(--panel2); padding:10px 12px; resize:vertical}
+.mastery{margin-bottom:14px; border-color:var(--yellow)}
+.mastery summary{cursor:pointer; font-family:Cairo,sans-serif; font-weight:900; font-size:1.05rem;
+  display:flex; flex-wrap:wrap; gap:8px; align-items:center; min-height:44px}
+.mastery summary .chip{font-family:"IBM Plex Sans Arabic",sans-serif}
+.mastery-grid{display:grid; gap:14px; margin-top:14px}
+@media(min-width:860px){.mastery-grid{grid-template-columns:1fr 1fr}}
+.mastery h5{margin:0 0 8px; font-family:Cairo,sans-serif; font-size:1rem; font-weight:900}
+.mastery ul{margin:0; padding-inline-start:20px; color:var(--muted)}
+.mastery .boss-box{background:linear-gradient(150deg,#0b1220,#17304a); color:#e8f2fb; border-radius:14px; padding:14px}
+.mastery .boss-box p{color:#c7d8ea}
+.crit{display:flex; flex-direction:column; gap:8px}
+.crit button{display:flex; gap:10px; align-items:flex-start; text-align:start; width:100%;
+  border:1px solid var(--line); background:var(--panel2); border-radius:12px; padding:10px 13px; font-weight:600; min-height:44px}
+.crit button .box{flex:none; width:22px; height:22px; border-radius:7px; border:2px solid var(--muted);
+  display:grid; place-items:center; font-size:.85rem; color:#fff; margin-top:2px}
+.crit button[aria-pressed="true"]{border-color:var(--teal); background:var(--teal-soft)}
+.crit button[aria-pressed="true"] .box{background:var(--teal); border-color:var(--teal)}
+.quiz-q{border:1px dashed var(--line); border-radius:12px; padding:11px 13px; margin-bottom:8px; background:var(--panel2)}
+.quiz-q .ans{color:var(--teal); font-weight:700; margin-top:6px}
+.quiz-q .row{display:flex; gap:8px; flex-wrap:wrap; margin-top:8px}
+.empty{text-align:center; color:var(--muted); padding:44px 16px; border:1px dashed var(--line); border-radius:18px}
+
+/* publish */
+.steps{display:grid; gap:12px; counter-reset:step}
+@media(min-width:860px){.steps{grid-template-columns:repeat(3,1fr)}}
+.step{position:relative; padding-top:26px}
+.step::before{counter-increment:step; content:counter(step); position:absolute; top:-14px; inset-inline-start:16px;
+  width:34px;height:34px;border-radius:50%;background:var(--yellow);color:var(--yellow-ink);
+  display:grid;place-items:center;font-family:Cairo,sans-serif;font-weight:900}
+.step code{background:var(--panel2); border:1px solid var(--line); border-radius:7px; padding:1px 8px; direction:ltr; display:inline-block}
+.publish-actions{display:flex; flex-wrap:wrap; gap:10px; margin-top:18px}
+.fineprint{color:var(--muted); font-size:.88rem; margin-top:12px}
+footer{padding:36px 0 10px; color:var(--muted); text-align:center; font-size:.92rem}
+
+#toast{
+  position:fixed; inset-inline:0; bottom:calc(104px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+  z-index:80; display:flex; justify-content:center; pointer-events:none; opacity:0; transform:translateY(14px);
+  transition:all .35s cubic-bezier(.2,1.3,.4,1);
+}
+#toast.show{opacity:1; transform:none}
+#toast div{background:var(--ink); color:var(--bg); font-weight:800; padding:12px 22px; border-radius:999px; box-shadow:var(--shadow)}
+@media(min-width:860px){#toast{bottom:34px}}
+#confetti{position:fixed; inset:0; pointer-events:none; z-index:90}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001s !important; animation-iteration-count:1 !important; transition-duration:.001s !important}
+  html{scroll-behavior:auto}
+  .reveal{opacity:1; transform:none}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="التنقل">
+  <a href="#home" class="active"><span class="ic">⌂</span>الرئيسية</a>
+  <a href="#challenges"><span class="ic">⚑</span>التحديات</a>
+  <a href="#focus"><span class="ic">◎</span>تركيز ومراجعة</a>
+  <a href="#lessons"><span class="ic">▸</span>الدروس</a>
+  <a href="#publish"><span class="ic">⇪</span>النشر</a>
+</nav>
+
+<main class="wrap">
+  <!-- ================= HERO ================= -->
+  <header class="hero" id="home">
+    <div class="hero-grid">
+      <div>
+        <span class="kicker"><span class="rec-dot"></span> مسار الاحتراف الكامل — كل المنصات</span>
+        <h1>من أول <span class="hl">قصّة</span> لحد ما تبقى مونتير يعتمد عليه</h1>
+        <p class="lead">204 دروس ومشروعات مرتبين في 27 مرحلة: إيقاع، نص عربي، صوت، تصميم، تقني متقدم، تسويق وتحليلات، هوية بصرية، نظرية مونتاج، ألوان وتصوير وإضاءة، وشغل مهني. الصغير لسه مفضل عشان الكنوز المخفية، والكبير دخل بس لما فايدته مجمع عليها بدليل من التعليقات أو التقييمات، ومتعلّم عليه «كبير بإجماع الآراء». القاعدة واحدة: درس + تطبيق بإيدك، وكل مرحلة تخلص بمشروع Boss ومعايير خروج تثبت إنك طلعت منها بخبرة حقيقية.</p>
+        <div class="hero-actions">
+          <button class="btn primary" id="start-btn" type="button">▶ ابدأ من درس النهاردة</button>
+          <a class="btn" href="#challenges">⚑ تحدي النهاردة</a>
+          <button class="btn teal" id="download-btn-top" type="button">⇩ نزّل نسخة HTML للنشر</button>
+        </div>
+      </div>
+
+      <div class="timeline" aria-hidden="true">
+        <div class="playhead"></div>
+        <div class="tl-head">
+          <span class="rec"><span class="rec-dot"></span>REC</span>
+          <span class="tc" id="timecode">00:00:00:00</span>
+          <span>1080×1920</span>
+        </div>
+        <div class="ruler"></div>
+        <div class="track"><span class="tlabel">V3</span><div class="lane">
+          <span class="clip c-yellow" style="flex:2.2">هوك</span><span class="clip c-violet" style="flex:3">كابشن كلمة كلمة</span><span class="clip c-teal" style="flex:2">ملخص</span>
+        </div></div>
+        <div class="track"><span class="tlabel">V2</span><div class="lane">
+          <span class="clip c-teal" style="flex:3">شخصية بتتفاعل</span><span class="clip c-coral" style="flex:2">ماسك</span><span class="clip c-blue" style="flex:3">دياجرام بيتبني</span>
+        </div></div>
+        <div class="track"><span class="tlabel">V1</span><div class="lane">
+          <span class="clip c-blue" style="flex:4">المشهد الأساسي</span><span class="clip c-violet" style="flex:2">كولاج</span><span class="clip c-yellow" style="flex:2.4">قبل / بعد</span>
+        </div></div>
+        <div class="track"><span class="tlabel">A1</span><div class="lane audio"><div class="wave voice" id="wave-voice"></div></div></div>
+        <div class="track"><span class="tlabel">A2</span><div class="lane audio"><div class="wave" id="wave-sfx"></div></div></div>
+        <div class="keyframes" id="keyframes"></div>
+        <div class="tl-foot"><span>Premiere + After Effects</span><span>درس واحد + تطبيق 20 دقيقة</span></div>
+      </div>
+    </div>
+
+    <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee"></div></div>
+
+    <div class="stats">
+      <div class="stat"><div class="num" id="stat-lessons">204</div><div class="lbl">درس ومشروع في المسار</div></div>
+      <div class="stat"><div class="num" id="stat-applied">0</div><div class="lbl">طبّقتهم بإيدك</div></div>
+      <div class="stat"><div class="num" id="stat-watched">0</div><div class="lbl">اتفرجت عليهم</div></div>
+      <div class="stat"><div class="num" id="stat-challenges">0</div><div class="lbl">تحدي خلصته</div></div>
+    </div>
+
+    <div class="card level-card reveal" style="margin-top:14px">
+      <div class="ring" id="level-ring" style="--p:0"><div><div><b id="level-num">1</b><br><span>المستوى</span></div></div></div>
+      <div style="flex:1; min-width:230px">
+        <h3 id="level-title" style="font-size:1.35rem; font-weight:900">لسه بيقص أول قصّة</h3>
+        <p class="desc" style="color:var(--muted)"><span class="mono" id="xp-num">0</span> XP — <span id="xp-next"></span></p>
+        <div class="bar" style="margin-top:12px"><i id="xp-bar"></i></div>
+        <p class="fineprint" id="progress-line"></p>
+      </div>
+    </div>
+
+    <div class="duo">
+      <div class="card big-card reveal" id="next-lesson-card"></div>
+      <div class="card big-card reveal" id="daily-card"></div>
+    </div>
+  </header>
+
+  <!-- ================= CHALLENGES ================= -->
+  <section id="challenges">
+    <div class="sec-head">
+      <div><h2>التحديات ⚑</h2><p>تحدي يومي صغير وتحدي أسبوعي أكبر بيتبدلوا لوحدهم، و24 تحدي ثابت منهم تحديات الاحتراف العميق: منحنى احتفاظ، هوية، كوليشوف، Scopes، QC وإضاءة. التحدي بيخلص لما تطلّع حاجة بإيدك، مش لما تقراه.</p></div>
+      <span class="chip xp" id="ch-xp-total"></span>
+    </div>
+    <div class="duo" style="margin:0 0 14px">
+      <div class="card big-card reveal" id="daily-card-2"></div>
+      <div class="card big-card reveal" id="weekly-card"></div>
+    </div>
+    <div class="ch-grid" id="challenge-grid"></div>
+  </section>
+
+  <!-- ================= FOCUS ================= -->
+  <section id="focus">
+    <div class="sec-head">
+      <div><h2>تركيز ومراجعة ◎</h2><p>جلسة تركيز مؤقتة، فلاش كاردز من دروسك، وعجلة تطبيق تختار لك تمرين لما تحتار تبدأ بإيه.</p></div>
+    </div>
+    <div class="tools">
+      <div class="card reveal">
+        <h3 style="font-size:1.2rem;font-weight:900">مؤقّت التركيز</h3>
+        <div class="timer-face">
+          <svg class="timer-ring" viewBox="0 0 180 180" role="img" aria-label="تقدم جلسة التركيز">
+            <circle class="track-c" cx="90" cy="90" r="80" fill="none" stroke-width="12"></circle>
+            <circle class="prog-c" id="timer-prog" cx="90" cy="90" r="80" fill="none" stroke-width="12"
+              stroke-dasharray="502.65" stroke-dashoffset="502.65" transform="rotate(-90 90 90)"></circle>
+            <text class="timer-time" id="timer-time" x="90" y="98" text-anchor="middle" fill="currentColor">25:00</text>
+          </svg>
+        </div>
+        <div class="preset-row" id="timer-presets">
+          <button class="btn small" type="button" data-mins="15" aria-pressed="false">15 د</button>
+          <button class="btn small" type="button" data-mins="25" aria-pressed="true">25 د</button>
+          <button class="btn small" type="button" data-mins="45" aria-pressed="false">45 د</button>
+          <button class="btn small" type="button" data-mins="5" aria-pressed="false">استراحة 5</button>
+        </div>
+        <div class="preset-row">
+          <button class="btn primary" id="timer-toggle" type="button">▶ ابدأ الجلسة</button>
+          <button class="btn" id="timer-reset" type="button">↺ من الأول</button>
+        </div>
+        <p class="fineprint" style="text-align:center" id="focus-count"></p>
+      </div>
+
+      <div class="card reveal">
+        <h3 style="font-size:1.2rem;font-weight:900">فلاش كارد مراجعة</h3>
+        <p style="color:var(--muted)">اقرأ الدرس، افتكر التطبيق، وبعدين اقلب الكارت.</p>
+        <div class="flash-wrap">
+          <div class="flashcard" id="flashcard" role="button" tabindex="0" aria-label="اقلب الكارت">
+            <div class="flash-face flash-front" id="flash-front"></div>
+            <div class="flash-face flash-back" id="flash-back"></div>
+          </div>
+        </div>
+        <div class="preset-row">
+          <button class="btn small teal" id="flash-know" type="button">✓ عرفتها</button>
+          <button class="btn small" id="flash-next" type="button">كارت تاني ↻</button>
+        </div>
+        <p class="fineprint" style="text-align:center" id="flash-count"></p>
+      </div>
+
+      <div class="card reveal">
+        <h3 style="font-size:1.2rem;font-weight:900">عجلة التطبيق</h3>
+        <p style="color:var(--muted)">محتار تبدأ بإيه؟ لفّ العجلة وخليها تختار لك تمرين من المسار.</p>
+        <div class="slot" id="slot"><div><div class="slot-title" id="slot-title">جاهز؟</div><p id="slot-sub" style="color:var(--muted)"></p></div></div>
+        <div class="preset-row">
+          <button class="btn primary" id="slot-spin" type="button">🎲 لفّ العجلة</button>
+          <a class="btn" id="slot-open" href="#" target="_blank" rel="noopener" style="display:none">افتح الدرس ↗</a>
+        </div>
+      </div>
+    </div>
+
+    <h3 style="font-size:1.25rem;font-weight:900;margin:28px 0 14px">إنجازاتك 🏅</h3>
+    <div class="badges" id="badges"></div>
+  </section>
+
+  <!-- ================= LESSONS ================= -->
+  <section id="lessons">
+    <div class="sec-head">
+      <div><h2>الدروس ▸</h2><p>علّم «اتفرجت» بعد الفرجة و«طبّقت بإيدي» بعد التطبيق بس. المدفوع اختياري ومتعلّم عليه في مكانه، ونسبة التقدم بتتحسب على المسار المجاني (179 درس). فلتر «كبير بإجماع الآراء» بيوريك الصناع الكبار اللي دخلوا بدليل إجماع، مش بالاسم. وكل مرحلة ليها نظام إتقان: هتطلع بإيه، مشروع Boss، معايير خروج، اختبار ذاتي، وقطعة بورتفوليو — والمرحلة ما بتتحسبش متقنة إلا بالـBoss والمعايير.</p></div>
+      <a class="btn small" id="playlist-link" href="#" target="_blank" rel="noopener">▶ شغّل مسار يوتيوب بالترتيب</a>
+    </div>
+    <div class="card new-strip reveal">
+      <div>
+        <span class="chip xp">جديد — توسعة الاحتراف العميق</span>
+        <h3>61 درس جديد في 5 مراحل تخليك محترف أكتر</h3>
+        <p>تسويق وتحليلات وعلم نفس المشاهد، هوية وبراندنج وشخصيات، نظرية مونتاج ولغة سينمائية، تقني متقدم وتسليم، وعلم ألوان وتصوير وإضاءة — وفيهم كبار بإجماع الآراء زي The Futur وStudioBinder وBen Marriott وBlender Guru. اضغط أي مرحلة وتروح لها على طول.</p>
+      </div>
+      <div class="new-strip-btns">
+        <button class="btn small" type="button" data-goto-stage="14">14 · تسويق وتحليلات</button>
+        <button class="btn small" type="button" data-goto-stage="15">15 · هوية وشخصيات</button>
+        <button class="btn small" type="button" data-goto-stage="16">16 · نظرية مونتاج</button>
+        <button class="btn small" type="button" data-goto-stage="17">17 · تقني وتسليم</button>
+        <button class="btn small" type="button" data-goto-stage="18">18 · ألوان وتصوير</button>
+      </div>
+    </div>
+    <div class="controls">
+      <input id="f-search" type="search" placeholder="ابحث باسم الصانع أو الدرس أو المهارة أو «كبير»…" aria-label="بحث">
+      <select id="f-stage" aria-label="المرحلة"></select>
+      <select id="f-platform" aria-label="المنصة"></select>
+      <select id="f-size" aria-label="حجم الصانع">
+        <option value="">صغير وكبير</option>
+        <option value="small">صناع صغيرين (الكنوز)</option>
+        <option value="big">كبير بإجماع الآراء ⭐</option>
+      </select>
+      <select id="f-status" aria-label="الحالة">
+        <option value="">كل الحالات</option>
+        <option value="todo">لسه ما بدأتش</option>
+        <option value="watched">اتفرجت بس</option>
+        <option value="applied">طبّقت بإيدي</option>
+      </select>
+    </div>
+    <div id="lessons-root"></div>
+  </section>
+
+  <!-- ================= PUBLISH ================= -->
+  <section id="publish">
+    <div class="sec-head">
+      <div><h2>انشرها على GitHub ⇪</h2><p>الصفحة دي ملف HTML واحد مكتمل: كل الدروس والتحديات والأنيميشن جواه. نزّله وارفعه زي ما هو.</p></div>
+    </div>
+    <div class="steps">
+      <div class="card step reveal"><h3 style="font-weight:900">نزّل الملف</h3><p style="color:var(--muted)">اضغط «نزّل نسخة HTML» وهينزل ملف اسمه <code>index.html</code> وتقدمك الحالي محفوظ جواه.</p></div>
+      <div class="card step reveal"><h3 style="font-weight:900">ارفعه على GitHub</h3><p style="color:var(--muted)">اعمل Repository جديد وارفع الملف في أوله (Add file ← Upload files) بنفس الاسم <code>index.html</code>.</p></div>
+      <div class="card step reveal"><h3 style="font-weight:900">فعّل GitHub Pages</h3><p style="color:var(--muted)">من Settings ← Pages اختار الفرع الرئيسي، وبعد دقيقة الصفحة هتبقى لايف على رابط GitHub Pages بتاعك.</p></div>
+    </div>
+    <div class="publish-actions">
+      <button class="btn primary" id="download-btn" type="button">⇩ نزّل نسخة HTML (index.html)</button>
+      <button class="btn" id="export-btn" type="button">تصدير تقدمي JSON</button>
+      <button class="btn" id="import-btn" type="button">استيراد تقدمي</button>
+      <input type="file" id="import-file" accept="application/json,.json" hidden>
+    </div>
+    <p class="fineprint">تقدمك بيتحفظ جوه النسخة اللي بتنزّلها أو في ملف JSON اللي بتصدّره، فكل ما تخلص حاجة نزّل نسخة جديدة أو صدّر تقدمك عشان ما يضيعش.</p>
+  </section>
+
+  <footer>
+    <p>درس واحد في اليوم + تطبيق 20 دقيقة. لو الدرس أطول من ساعة، قسّمه على يومين.</p>
+    <p class="fineprint">المصادر وأعداد المشتركين والمشاهدات من بحث 30 و31 ديسمبر 2026، والأرقام بتتغير مع الوقت. بعض المصادر عليها تحفظات مكتوبة في ملاحظة كل درس.</p>
+  </footer>
+</main>
+
+<div id="toast" role="status" aria-live="polite"><div id="toast-text"></div></div>
+<canvas id="confetti"></canvas>
+
+<script id="saved-state">window.__SAVED_STATE__ = null;</script>
+<script id="main-script">
+"use strict";
+/* ===== data injected at build time ===== */
+const STAGES = ["المرحلة 0 — عقلية المونتير والإيقاع", "المرحلة 1 — ورك فلو ريل كامل في Premiere", "المرحلة 2 — أساسيات After Effects والحركة الناعمة", "المرحلة 3 — النص العربي والكابشن والكتابة اليدوية", "المرحلة 4 — عرض المعلومة: وثائقي وكولاج ومشهد من صورة", "المرحلة 5 — كاميرا وماسك و3D", "المرحلة 6 — ساوند ديزاين خفيف تحت الصوت", "المرحلة 7 — بناء ريل كامل من الصفر", "المرحلة 8 — تلميع: ألوان وUI وستايل Apple", "المرحلة 9 — سكريبت وهوك وسرد واحتفاظ", "المرحلة 10 — صوت احترافي: ميكس وماستر وتعليق صوتي وتراخيص", "المرحلة 11 — احتراف مهني: بورتفوليو وعملاء وتسعير وعقود", "المرحلة 12 — تصميم بصري: أنيميشن وألوان وتايبوجرافي", "المرحلة 13 — تقني متقدم: تتبع وروتو وريجينج وكومبوزيتنج", "المرحلة 14 — تسويق وتحليلات وعلم نفس المشاهد", "المرحلة 15 — هوية بصرية وبراندنج وشخصيات وأسلوب", "المرحلة 16 — نظرية مونتاج ولغة سينمائية", "المرحلة 17 — احتراف تقني متقدم: 3D وVFX وأتمتة وتسليم", "المرحلة 18 — علم ألوان وتصوير وإضاءة", "تخطيط قبل التنفيذ — ستوري بورد وأنيمانيك", "إضافات تقنية متقدمة — كل المنصات", "إضافات تصميم بصري — عين وتكوين ونص وحركة", "تغذية بصرية — منصات مش دروس", "مصادر إضافية من منصات تانية", "آسيا — ياباني وكوري وصيني", "مشروعات تخرج — إثبات الاحتراف مش الفرجة", "اختياري مدفوع — بس بعد المجاني"];
+const PLAYLIST_URL = "https://www.youtube.com/watch_videos?video_ids=YVQ_UZX9OCA,nlWcTZwKsas,CdyTIng0M8Q,zerXgEFcYvI,Aa_T1uI4UXY,dlGo9dXXqy8,AlXEzbhfZJM,IAAPyekf9hY,X2wfU0lfQ6Y,8KTutdkGC98,-70KuAWm3MY,bvrYM9HocTc,LSKOBNMjaQY,YGcL3RWZSYQ,NEo0KnK6CQY,Ii3MVHwECys,RoSiX2CuqBE,jp9WFNpIX0E,hr8BqZNj0zA,aOCKxztxoek,PamULJ3nu0A,MKSf4b46nG8,ckEnf4WvW6c,MuXiRF3BMlw,-7J5ix0-p5E,KECzwyUursc,vNAbF3dGONQ,IulwcFBSIEE,3GlGdGbk9dY,JFmaED1Sp9c,qAbI5nifFxc,dwAGMh0--_w,x3vxD_Dgt5M,moSKhf-566A,hu06BPmKf2s,hUq0kKeeaYU,A7kF9iKVYm4,Vuh9Gjlo_Is,6Gd-tfGvmK8,PPFtmVzPyLI,cXxuWBQQ4vY,xOyqREmqLMg,ft0sZkybgiI";
+const LESSONS = [{"id": "l1", "num": 1, "stage": 0, "creator": "Abdo Awad", "meta": "عربي — 3,080 مشترك", "title": "5 حاجات أساسية لازم تعرفهم عن المونتاج قبل ما تبدي تتعلم", "url": "https://www.youtube.com/watch?v=YVQ_UZX9OCA", "note": "100,653 مشاهدة. تعليق: «حرفيًا محتوى رائع».", "practice": "اكتب 5 قواعد هتلتزم بيها في الريل الجاي قبل ما تفتح Premiere.", "platform": "YouTube", "paid": false}, {"id": "l2", "num": 2, "stage": 0, "creator": "Cutting Concepts", "meta": "إنجليزي — 15,100 مشترك", "title": "The Terrible Truth About Retention Editing", "url": "https://www.youtube.com/watch?v=nlWcTZwKsas", "note": "ليه الإفراط في الحركة بيقتل الثقة. تعليق بـ540 لايك على جملة: «الصانع مش واثق إن الجمهور هيكمل».", "practice": "شيل 30% من الزومات والإفكتات من ريل قديم وشوف هل المعلومة بقت أوضح.", "platform": "YouTube", "paid": false}, {"id": "l3", "num": 3, "stage": 0, "creator": "Inside The Edit", "meta": "إنجليزي — 45,100 مشترك", "title": "Pacing in Film Editing", "url": "https://www.youtube.com/watch?v=CdyTIng0M8Q", "note": "الإيقاع مش قص سريع بس. تعليق: «شكرًا إنك مش عامل فيديو مليان إيديتات مجنونة».", "practice": "عدّل نفس 15 ثانية بإيقاعين مختلفين من غير ما تغير الكلام.", "platform": "YouTube", "paid": false}, {"id": "l4", "num": 4, "stage": 1, "creator": "Khaled NourEdin", "meta": "عربي — 19,900 مشترك", "title": "تأثيرات النصوص في Premiere Pro", "url": "https://www.youtube.com/watch?v=zerXgEFcYvI", "note": "91,818 مشاهدة. تعليق: «انت الوحيد اللي عنده ضمير»، و«لولا الله ثم انت ما كان عرفت المونتاج».", "practice": "اعمل 3 ستايلات نص عربي واحفظهم Presets.", "platform": "YouTube", "paid": false}, {"id": "l5", "num": 5, "stage": 1, "creator": "Usman Explains", "meta": "إنجليزي — 23,700 مشترك", "title": "Motion Graphics Reels in Premiere Pro", "url": "https://www.youtube.com/watch?v=Aa_T1uI4UXY", "note": "ملفات مجانية وشرح واضح بشهادة التعليقات.", "practice": "نفذ الريل كله في Premiere من غير ما تروح After Effects.", "platform": "YouTube", "paid": false}, {"id": "l6", "num": 6, "stage": 1, "creator": "BRACH", "meta": "إسباني — 2,040 مشترك", "title": "Cómo EDITAR REELS Virales en Premiere", "url": "https://www.youtube.com/watch?v=dlGo9dXXqy8", "note": "83,599 مشاهدة. تعليق: دروس إنجليزي كتير، لكن بالإسباني ومشروحة كويس كده لأ.", "practice": "تابع بالترجمة التلقائية واكتب ترتيب خطواته في ملفك.", "platform": "YouTube", "paid": false}, {"id": "l7", "num": 7, "stage": 1, "creator": "Dracaína Filmes", "meta": "برتغالي — Instagram — 1.5 ألف متابع", "title": "ورك فلو ريل كامل", "url": "https://www.instagram.com/reel/DcwGSlMhLpF/", "note": "حذف صمت وأنفاس، اختيار جمل، ألوان، كابشن.", "practice": "احسب وقت مونتاج ريل دقيقة عندك وقارن أين بيضيع الوقت.", "platform": "Instagram", "paid": false}, {"id": "l8", "num": 8, "stage": 1, "creator": "Lokesh Verma", "meta": "هندي — Instagram — 24 ألف متابع", "title": "سلسلة Premiere للمونتاج القصير", "url": "https://www.instagram.com/reel/DJeR2SlSAVD/", "note": "تعليق: «Continue this series».", "practice": "اتعلم Ripple Delete و5 اختصارات قص واستخدمهم بس أسبوع.", "platform": "Instagram", "paid": false}, {"id": "l9", "num": 9, "stage": 2, "creator": "MediaWorkbench", "meta": "إنجليزي — 6,460 مشترك", "title": "Easing — Motion Design Techniques", "url": "https://www.youtube.com/watch?v=AlXEzbhfZJM", "note": "تعليق بـ70 لايك: الفيديو الوحيد بعد يومين بحث اللي اداله اللي عايزه بالظبط.", "practice": "نفس العنصر يتحرك Linear ثم Easy Ease ثم Graph Editor، وقارن الإحساس.", "platform": "YouTube", "paid": false}, {"id": "l10", "num": 10, "stage": 2, "creator": "Stefanolio", "meta": "إسباني — 6,200 مشترك", "title": "من الصفر لأول أنيميشن في After Effects", "url": "https://www.youtube.com/watch?v=IAAPyekf9hY", "note": "تعليق: أفضل شرح، وفهم فعلًا مش قلد خطوات.", "practice": "اعمل أنيميشن 5 ثواني بنولز بس من غير كاميرا.", "platform": "YouTube", "paid": false}, {"id": "l11", "num": 11, "stage": 2, "creator": "Wonderland Production", "meta": "إيطالي — 19,200 مشترك", "title": "After Effects من الصفر", "url": "https://www.youtube.com/watch?v=X2wfU0lfQ6Y", "note": "تعليق: أخيرًا دروس واضحة مصممة للتعليم من غير مصطلحات محبطة.", "practice": "راجع أي أساس ناقصك واكتبه في قائمة، ما تعيدش اللي تعرفه.", "platform": "YouTube", "paid": false}, {"id": "l12", "num": 12, "stage": 2, "creator": "Dawid Kowolik", "meta": "بولندي — 51,300 مشترك", "title": "كورس After Effects في 12 دقيقة", "url": "https://www.youtube.com/watch?v=8KTutdkGC98", "note": "تعليق: معرفة مركزة من غير كلام فاضي، وتستحق مشتركين أكتر بكتير.", "practice": "اعمل خريطة ذهنية لأساسيات AE من الفيديو.", "platform": "YouTube", "paid": false}, {"id": "l13", "num": 13, "stage": 2, "creator": "Siemmetrie", "meta": "هولندي مع ترجمة إنجليزية — 316 مشترك", "title": "Movie Countdown Tutorial", "url": "https://www.youtube.com/watch?v=-70KuAWm3MY", "note": "94,685 مشاهدة. تعليق: ياريت كل الدروس واضحة وفي الصميم كده.", "practice": "نفذه من غير ما توقف الفيديو إلا عند الحاجة، عشان تتعلم الشرح الهادي من غير اختصارات مخفية.", "platform": "YouTube", "paid": false}, {"id": "l14", "num": 14, "stage": 2, "creator": "Maik Bodden", "meta": "ألماني — 262 مشترك", "title": "تصدير وريندر After Effects صح", "url": "https://www.youtube.com/watch?v=bvrYM9HocTc", "note": "46,716 مشاهدة وتعليقات شكر متكررة.", "practice": "اعمل Preset تصدير ريل 1080×1920 ونسخة واتساب 720×1280.", "platform": "YouTube", "paid": false}, {"id": "l15", "num": 15, "stage": 3, "creator": "Ahmed Elmuiz", "meta": "عربي — Instagram — 7.6 ألف متابع", "title": "3 طرق لتحريك النص العربي في After Effects", "url": "https://www.instagram.com/p/DSEhB33kgQE/", "note": "تعليق: «اريد اخذ كورسات معك لو سمحت ي فنان».", "practice": "جرّب الطرق التلاتة على مصطلح تمريض واحد.", "platform": "Instagram", "paid": false}, {"id": "l16", "num": 16, "stage": 3, "creator": "Aymen MZ", "meta": "عربي — Instagram — 1.9 ألف متابع", "title": "تمديد النص في After Effects", "url": "https://www.instagram.com/reel/DeFTcFaN055/", "note": "مفيد لعناوين الريلز العربية.", "practice": "اعمل عنوان رئيسي وكلمة مفتاحية ممتدة من غير ما الحروف تتكسر.", "platform": "Instagram", "paid": false}, {"id": "l17", "num": 17, "stage": 3, "creator": "Ahmet Evlice", "meta": "تركي — Instagram — 2.7 ألف متابع", "title": "Handwriting Animation", "url": "https://www.instagram.com/reel/DdR9s_okZBI/", "note": "كتابة يدوية بـPen Tool، وده قلب ستايل النوت بوك.", "practice": "اكتب مصطلح واحد بخط اليد وحرّكه مع نطقه.", "platform": "Instagram", "paid": false}, {"id": "l18", "num": 18, "stage": 3, "creator": "Caleb Lancaster", "meta": "إنجليزي — 27,200 مشترك", "title": "Kinetic Typography للمبتدئين", "url": "https://www.youtube.com/watch?v=LSKOBNMjaQY", "note": "329,779 مشاهدة. ملحوظة من التعليقات: الدرس بيبدأ فعليًا عند 9:09.", "practice": "حرّك جملة إنجليزية كلمة كلمة على إيقاع الصوت.", "platform": "YouTube", "paid": false}, {"id": "l19", "num": 19, "stage": 3, "creator": "Mesut Kebapçıoğlu", "meta": "تركي — Instagram — 16 ألف متابع", "title": "Motion Design وTracking للمبتدئين", "url": "https://www.instagram.com/reel/DRrVR3DCkJW/", "note": "تعليق: «شرح نظيف جدًا» و«أحتاج النوع ده من الشرح، شكرًا».", "practice": "ثبّت كلمة على عنصر بيتحرك في الكادر.", "platform": "Instagram", "paid": false}, {"id": "l20", "num": 20, "stage": 4, "creator": "Tarek Esam", "meta": "عربي — 15,900 مشترك", "title": "مشهد احترافي من مجرد صورة", "url": "https://www.youtube.com/watch?v=YGcL3RWZSYQ", "note": "تعليق: «هيبقى عندك مجتمع كامل بيتعلم منك».", "practice": "حوّل صورة طبية ثابتة لمشهد 5 ثواني بعمق وحركة.", "platform": "YouTube", "paid": false}, {"id": "l21", "num": 21, "stage": 4, "creator": "hudayfa luai", "meta": "عربي — 16,100 مشترك", "title": "مونتاج الريلز بالستايل الجديد", "url": "https://www.youtube.com/watch?v=NEo0KnK6CQY", "note": "حتى برازيليين طلبوا صوت برتغالي.", "practice": "أعد بناء أول 15 ثانية بنفس ترتيب ظهور العناصر.", "platform": "YouTube", "paid": false}, {"id": "l22", "num": 22, "stage": 4, "creator": "AEffecto", "meta": "إنجليزي — 21,200 مشترك", "title": "وثائقيات فيروسية زي Vox", "url": "https://www.youtube.com/watch?v=Ii3MVHwECys", "note": "تعليق: «Amazing tutorial as always».", "practice": "اعرض معلومة واحدة بمقارنة بصرية قبل/بعد.", "platform": "YouTube", "paid": false}, {"id": "l23", "num": 23, "stage": 4, "creator": "MahatoMedia", "meta": "هندي — 5,260 مشترك", "title": "انتقالات وثائقية 3D", "url": "https://www.youtube.com/watch?v=RoSiX2CuqBE", "note": "تعليق: محتوى بريميوم في فيديو يوتيوب عادي.", "practice": "انتقال واحد بين فكرتين من غير قطع مفاجئ.", "platform": "YouTube", "paid": false}, {"id": "l24", "num": 24, "stage": 4, "creator": "ilkin", "meta": "إنجليزي — 36,700 مشترك", "title": "Collage Animation كامل", "url": "https://www.youtube.com/watch?v=jp9WFNpIX0E", "note": "تعليق: «Can't thank you enough for such easy tutorial».", "practice": "مشهد كولاج لمعلومة واحدة بـ5 عناصر بس.", "platform": "YouTube", "paid": false}, {"id": "l25", "num": 25, "stage": 4, "creator": "Creation Effects", "meta": "إنجليزي — 44,200 مشترك", "title": "Mixed Media Collage", "url": "https://www.youtube.com/watch?v=hr8BqZNj0zA", "note": "تعليق: الدرس يستحق مشاهدات أكتر بكتير. فيه نسخة مجانية من الأدوات.", "practice": "امزج رسم يدوي وصورة ونص في كادر واحد.", "platform": "YouTube", "paid": false}, {"id": "l26", "num": 26, "stage": 5, "creator": "auvariant_", "meta": "إنجليزي — 1,960 مشترك", "title": "Masking Transitions — Zooms", "url": "https://www.youtube.com/watch?v=aOCKxztxoek", "note": "77,645 مشاهدة. تعليق: «THIS WAS SO HELPFUL».", "practice": "زوم ماسك واحد عند كلمة التأكيد بس.", "platform": "YouTube", "paid": false}, {"id": "l27", "num": 27, "stage": 5, "creator": "Kreatives", "meta": "مالايالام — 55,400 مشترك", "title": "Smooth Mask Transition", "url": "https://www.youtube.com/watch?v=PamULJ3nu0A", "note": "تعليق: ما يعرفش اللغة لكن فهم من المشاهدة من غير ترجمة.", "practice": "نفذه بالصورة بس، ده تدريب عين.", "platform": "YouTube", "paid": false}, {"id": "l28", "num": 28, "stage": 5, "creator": "MiddyAtif", "meta": "إنجليزي — 21,200 مشترك", "title": "Smooth 3D Camera Movement", "url": "https://www.youtube.com/watch?v=MKSf4b46nG8", "note": "318,852 مشاهدة.", "practice": "حركة كاميرا واحدة بطيئة على خريطة ملخص.", "platform": "YouTube", "paid": false}, {"id": "l29", "num": 29, "stage": 5, "creator": "Marc Editing", "meta": "فرنساوي — 19,700 مشترك", "title": "أنيميشن 3D زي Iman Gadzhi", "url": "https://www.youtube.com/watch?v=ckEnf4WvW6c", "note": "تعليق: اتعلمت كتير والموضوع ممتع. تحفظ: بعض الأصول مدفوعة.", "practice": "اعمل نسختك بأصول مجانية من عندك.", "platform": "YouTube", "paid": false}, {"id": "l30", "num": 30, "stage": 5, "creator": "Holmes Motion", "meta": "إنجليزي — 17,700 مشترك", "title": "Expressions Basics", "url": "https://www.youtube.com/watch?v=MuXiRF3BMlw", "note": "تعليق: أفضل مقدمة للإكسبريشنز.", "practice": "استخدم loopOut وwiggle خفيف على عنصر واحد.", "platform": "YouTube", "paid": false}, {"id": "l31", "num": 31, "stage": 6, "creator": "Ferjany", "meta": "عربي — 70,100 مشترك", "title": "ازاي تستخدم المؤثرات الصوتية", "url": "https://www.youtube.com/watch?v=-7J5ix0-p5E", "note": "استثناء أكبر شوية لأنه عربي ومباشر.", "practice": "3 أصوات بس في ريل: ظهور، تأكيد، انتقال.", "platform": "YouTube", "paid": false}, {"id": "l32", "num": 32, "stage": 6, "creator": "Gab Scanu", "meta": "إنجليزي — 60,800 مشترك", "title": "Sound Design في Premiere", "url": "https://www.youtube.com/watch?v=KECzwyUursc", "note": "تعليق بـ216 لايك: «pure gold… this channel should have millions of subs».", "practice": "طبقات Atmosphere وRiser وWhoosh تحت الصوت من غير ما تغطيه.", "platform": "YouTube", "paid": false}, {"id": "l33", "num": 33, "stage": 6, "creator": "yoga / bloomt.death", "meta": "إندونيسي/إنجليزي — Threads — 120 متابع", "title": "Breakdown موشن وساوند ديزاين", "url": "https://www.threads.com/@bloomt.death/post/DbDAHjSk7M_", "note": "شفافية نادرة في عرض الطبقات والكي فريمز.", "practice": "افتح تايملاين ريل قديم وسمّي كل تراك صوت بوظيفته.", "platform": "Threads", "paid": false}, {"id": "l34", "num": 34, "stage": 7, "creator": "Hamza Visualz", "meta": "أردو — 4,150 مشترك", "title": "ريلز إنستغرام من الصفر في After Effects", "url": "https://www.youtube.com/watch?v=vNAbF3dGONQ", "note": "تعليق: اللي مش قادر على كورسات غالية بيتعلم كتير من محتواه المجاني.", "practice": "أعد بناء الريل كاملًا بملف المشروع المجاني.", "platform": "YouTube", "paid": false}, {"id": "l35", "num": 35, "stage": 7, "creator": "Simply Put", "meta": "إنجليزي — 27,400 مشترك", "title": "Animate Viral SMOOTH Reels", "url": "https://www.youtube.com/watch?v=IulwcFBSIEE", "note": "تعليق: شرحه بيبسّط الصعب.", "practice": "ريل 15 ثانية حركة ناعمة من غير إفكتات زيادة.", "platform": "YouTube", "paid": false}, {"id": "l36", "num": 36, "stage": 7, "creator": "Simon P", "meta": "إنجليزي — 3,720 مشترك", "title": "Viral TikTok Edit", "url": "https://www.youtube.com/watch?v=3GlGdGbk9dY", "note": "تعليق «WAIT THIS IS SO HELPFUL» بـ138 لايك.", "practice": "اكتب ملاحظاتك بالتوقيت زي ما عمل صاحب التعليق.", "platform": "YouTube", "paid": false}, {"id": "l37", "num": 37, "stage": 7, "creator": "Refine AE", "meta": "هندي — 11,000 مشترك", "title": "Advanced Gym Reel VFX", "url": "https://www.youtube.com/watch?v=JFmaED1Sp9c", "note": "تعليق: ده مش درس، ده كورس كامل.", "practice": "طبّق نفس التقنيات على مشهد تعليمي مش رياضي.", "platform": "YouTube", "paid": false}, {"id": "l38", "num": 38, "stage": 7, "creator": "POLYAS MEDIA", "meta": "روسي — 1,130 مشترك", "title": "ريلز فيروسية في After Effects", "url": "https://www.youtube.com/watch?v=qAbI5nifFxc", "note": "تعليق: فهم أخيرًا يحط الفيجوال فين بين كلام المتحدث.", "practice": "وزّع العناصر البصرية على فواصل الكلام.", "platform": "YouTube", "paid": false}, {"id": "l39", "num": 39, "stage": 7, "creator": "Ханевич Алексей", "meta": "روسي — 7,060 مشترك", "title": "مونتاج ريلز ترند في Premiere وAE", "url": "https://www.youtube.com/watch?v=dwAGMh0--_w", "note": "تعليق: كنت فاكرها قناة مليونية من جودة الفيديو.", "practice": "اكتب خطة الريل قبل التنفيذ زي ما بيشرح تفكيره.", "platform": "YouTube", "paid": false}, {"id": "l40", "num": 40, "stage": 7, "creator": "Pablo Quesada", "meta": "إنجليزي — 44,600 مشترك", "title": "كورس ريلز عالي الجودة كامل", "url": "https://www.youtube.com/watch?v=x3vxD_Dgt5M", "note": "تعليق بـ684 لايك: جاب أول عميل بسبب الفيديو. ده مشروع التخرج، مش درس يومي.", "practice": "اعمله على أجزاء وطلّع ريل كامل في النهاية.", "platform": "YouTube", "paid": false}, {"id": "l41", "num": 41, "stage": 8, "creator": "Trentorials", "meta": "إنجليزي — 37,700 مشترك", "title": "Color Grade أي فيديو في Premiere", "url": "https://www.youtube.com/watch?v=moSKhf-566A", "note": "تعليقات: «gold mine» و«best coloring course».", "practice": "صحح ألوان وجه وكادر داخلي من غير ما تبالغ.", "platform": "YouTube", "paid": false}, {"id": "l42", "num": 42, "stage": 8, "creator": "Motion Mirror", "meta": "إنجليزي — 9,590 مشترك", "title": "UI Animation في After Effects", "url": "https://www.youtube.com/watch?v=hu06BPmKf2s", "note": "تعليق: أسهل طريقة شافها لأنيميشن UI.", "practice": "حرّك كارت معلومة طبية كأنه واجهة تطبيق.", "platform": "YouTube", "paid": false}, {"id": "l43", "num": 43, "stage": 8, "creator": "Camp Keyframe", "meta": "إنجليزي — 61,000 مشترك", "title": "Apple Style Animations", "url": "https://www.youtube.com/watch?v=hUq0kKeeaYU", "note": "تعليق: بدور على الدرس ده من زمان، تفكيك تقني جميل.", "practice": "حركة دائرية واحدة نضيفة لعنصر رئيسي.", "platform": "YouTube", "paid": false}, {"id": "l74", "num": null, "stage": 9, "creator": "Viral Mates", "meta": "عربي — 23,400 مشترك", "title": "١٠ دقائق وسأجعلك كاتب سكربت محترف", "url": "https://www.youtube.com/watch?v=fK1FOGN28lk", "note": "تعليق بـ211 لايك: «بيعلمنا الطرق وبيطبقها علينا». تحفظ: ترويج لكورس مدفوع.", "practice": "اكتب سكريبت ريل 45 ثانية بهوك و3 نقاط وخاتمة.", "platform": "YouTube", "paid": false}, {"id": "l75", "num": null, "stage": 9, "creator": "Mino Lee", "meta": "إنجليزي — 38,700 مشترك", "title": "هوكات تجيب مليون مشاهدة", "url": "https://www.youtube.com/watch?v=SVikuuB2vkU", "note": "تعليق: أفضل فيديو هوكات من غير تعقيد.", "practice": "حلل أول 3 ثواني من 5 ريلز ناجحة واكتب نمط كل هوك.", "platform": "YouTube", "paid": false}, {"id": "l76", "num": null, "stage": 9, "creator": "CreadorX", "meta": "إسباني — 26,100 مشترك", "title": "Micro-Hooks جوه الفيديو", "url": "https://www.youtube.com/watch?v=Mg7FBhbFRpw", "note": "تعليق بـ313 لايك: قيمة 10 دقايق أكثر من فيديوهات ساعتين.", "practice": "حط Micro-hook كل 7 ثواني في سكريبتك.", "platform": "YouTube", "paid": false}, {"id": "l77", "num": null, "stage": 9, "creator": "Bryan Ng", "meta": "إنجليزي — 22,500 مشترك", "title": "كورس كتابة سكريبت كامل", "url": "https://www.youtube.com/watch?v=YrQvEUZVXy8", "note": "تعليق بـ146 لايك: أكثر فيديو عملي وخريطة واضحة. تحفظ: يوتيوب طويل، اختصر البنية للريل.", "practice": null, "platform": "YouTube", "paid": false}, {"id": "l78", "num": null, "stage": 9, "creator": "Sophia Smith Galer", "meta": "Skillshare — إنجليزي — مدفوع", "title": "Shortform Storytelling", "url": "https://www.skillshare.com/en/classes/shortform-storytelling-creating-impactful-tiktoks-and-reels/157758866", "note": "4,613 طالب وتقييم 4.8 من 37 مراجعة. سرد تعليمي صحفي ومشروع ريل كامل.", "practice": null, "platform": "Skillshare", "paid": true}, {"id": "l79", "num": null, "stage": 9, "creator": "Marc Delecourt Fernandez", "meta": "Domestika — إسباني — مدفوع", "title": "هوكات وكابشن فيروسية", "url": "https://www.domestika.org/es/courses/6534-hooks-copies-y-captions-virales-con-ia-para-instagram-y-tiktok", "note": "693 طالب وتقييم 5.0 من 7 مراجعات بس، فالدليل محدود.", "practice": null, "platform": "Domestika", "paid": true}, {"id": "l80", "num": null, "stage": 10, "creator": "MASV", "meta": "إنجليزي — 5,190 مشترك", "title": "ميكس الصوت في Premiere", "url": "https://www.youtube.com/watch?v=4vdxrEgeP4E", "note": "تعليق: الأكثر شمولًا مقارنة بـ10-15 خبير، و«Best audio tutorial ever».", "practice": "وازن صوت وموسيقى وSFX على تراكات مسماة.", "platform": "YouTube", "paid": false}, {"id": "l81", "num": null, "stage": 10, "creator": "James Prince", "meta": "إنجليزي — 38,100 مشترك", "title": "الصوت يبرز فوق الموسيقى", "url": "https://www.youtube.com/watch?v=olvWy3dMNlk", "note": "تعليق: جودة الفيديو اتحسنت 90% بفيديو واحد.", "practice": "Ducking يدوي للموسيقى تحت الكلام.", "platform": "YouTube", "paid": false}, {"id": "l82", "num": null, "stage": 10, "creator": "Alex Knickerbocker", "meta": "إنجليزي — 48,300 مشترك", "title": "تعليق صوتي احترافي", "url": "https://www.youtube.com/watch?v=AhMUxaLtGRk", "note": "EQ وCompression وDe-Esser وLimiter، والصوت بيتغير لحظة التطبيق قدامك.", "practice": null, "platform": "YouTube", "paid": false}, {"id": "l83", "num": null, "stage": 10, "creator": "محمد علي", "meta": "عربي — 21,000 مشترك", "title": "كورس التعليق الصوتي وهندسة الصوت", "url": "https://www.youtube.com/watch?v=EGKGtGpdtco", "note": "تعليق: أسلوب مختصر وبيوصل بسرعة. تحفظ: سلسلة قديمة نسبيًا.", "practice": null, "platform": "YouTube", "paid": false}, {"id": "l84", "num": null, "stage": 10, "creator": "Oliver J Hughes", "meta": "إنجليزي — 22,400 مشترك", "title": "Loudness وLUFS في Audition", "url": "https://www.youtube.com/watch?v=K63rsXimA94", "note": "اضبط مستوى الصوت قبل النشر بدل ما المنصة تضغطه.", "practice": null, "platform": "YouTube", "paid": false}, {"id": "l85", "num": null, "stage": 10, "creator": "Mariano Alvarez", "meta": "Domestika — إسباني — مدفوع", "title": "Sound Design for Audiovisual Projects", "url": "https://www.domestika.org/en/courses/4411-sound-design-for-audiovisual-projects", "note": "2,446 طالب وتقييم 5.0 من 46 مراجعة.", "practice": null, "platform": "Domestika", "paid": true}, {"id": "l86", "num": null, "stage": 10, "creator": "Music Licensing", "meta": "Udemy — إنجليزي — مدفوع", "title": "تراخيص الموسيقى", "url": "https://www.udemy.com/course/music-licensing-for-films-tv-video-games-and-web", "note": "تقييم 4.7 من 52 مراجعة. افهم الحقوق قبل ما تستخدم أي تراك في شغل عميل.", "practice": null, "platform": "Udemy", "paid": true}, {"id": "l87", "num": null, "stage": 11, "creator": "Austen Menges", "meta": "إنجليزي — 31,600 مشترك", "title": "Showreel يجيب شغل", "url": "https://www.youtube.com/watch?v=Bx-Ikpz07CU", "note": "تعليق: ساعده في الشوريل وتقديم نفسه أونلاين.", "practice": "شوريل 30 ثانية بنوع شغل واحد يبدأ بأقوى لقطة.", "platform": "YouTube", "paid": false}, {"id": "l88", "num": null, "stage": 11, "creator": "Drevn", "meta": "إنجليزي — 3,470 مشترك", "title": "أول 5 عملاء", "url": "https://www.youtube.com/watch?v=VdnE0KfnmsM", "note": "71,405 مشاهدة. تحفظ: لينك القوالب اتقال إنه مش شغال، خد الفكرة.", "practice": null, "platform": "YouTube", "paid": false}, {"id": "l89", "num": null, "stage": 11, "creator": "Norman Zizoff", "meta": "إنجليزي — 8,130 مشترك", "title": "عملاء مونتاج باستمرار", "url": "https://www.youtube.com/watch?v=XuUQRYKayzg", "note": "تعليق: «Bro, thank you so much this helped me a lot».", "practice": null, "platform": "YouTube", "paid": false}, {"id": "l90", "num": null, "stage": 11, "creator": "Bianca Vilaplana", "meta": "برتغالي — 23,700 مشترك", "title": "تسعير إيديت الفيديو بحساب بسيط", "url": "https://www.youtube.com/watch?v=wfIe-J9CUX0", "note": "تعليق: أنفع فيديو للمونتيرين، وكورس مدفوع قبل كده ما غطاش الموضوع زيها.", "practice": null, "platform": "YouTube", "paid": false}, {"id": "l91", "num": null, "stage": 11, "creator": "Flor Enrulada", "meta": "إسباني — 32,200 مشترك", "title": "أسعار مونتاج حقيقية بالأرقام", "url": "https://www.youtube.com/watch?v=UGC-d_qjw5w", "note": "تعليق بـ138 لايك: اتشجع يجرب Upwork وجاله شغل. خد طريقة التسعير مش وعد الدخل.", "practice": null, "platform": "YouTube", "paid": false}, {"id": "l92", "num": null, "stage": 11, "creator": "محمد عادل", "meta": "عربي — 125,000 مشترك", "title": "تسعير شغل المونتاج بالعربي", "url": "https://www.youtube.com/watch?v=OVtug1Mda0s", "note": "استثناء أكبر لأن المحتوى العربي نادر. تعليق: «الفيديو هذا كنز حرفيا».", "practice": null, "platform": "YouTube", "paid": false, "big": true}, {"id": "l93", "num": null, "stage": 11, "creator": "Maxwell Müller", "meta": "إنجليزي — 3,640 مشترك", "title": "عقد المونتير", "url": "https://www.youtube.com/watch?v=ZQzOVIU-f0g", "note": "عقد قبل الشغل واحترام متبادل.", "practice": null, "platform": "YouTube", "paid": false, "links": [{"label": "منشور Threads المكمل: 50% مقدمًا ومراجعتين بس والزيادة بفلوس", "url": "https://www.threads.com/@the.ambitiousoul_/post/Db8GEZXDMyk"}]}, {"id": "l94", "num": null, "stage": 11, "creator": "Flash Film Academy", "meta": "ويب — إنجليزي — مجاني", "title": "ورك فلو مراجعات العميل", "url": "https://flashfilmacademy.com/news/client-video-review-workflow", "note": "دليل من غير تعليقات، مكتوب كده صراحة. نسخة مسماة، ملاحظات بالتوقيت، صانع قرار واحد.", "practice": null, "platform": "ويب", "paid": false}, {"id": "l95", "num": null, "stage": 11, "creator": "Daily Dazes", "meta": "ويب — إنجليزي — مجاني", "title": "تراخيص موسيقى وخطوط وأصوات AI", "url": "https://www.dailydazes.com/blog/commercial-video-licensing-music-fonts-ai-voices", "note": "Royalty-free مش معناها مجاني. معلومات عامة مش استشارة قانونية.", "practice": null, "platform": "ويب", "paid": false}, {"id": "l96", "num": null, "stage": 11, "creator": "Free for Creators", "meta": "GitHub — مجاني", "title": "أصول مجانية بتراخيص موثقة", "url": "https://github.com/skyzhao1223/free-for-creators", "note": "154 نجمة، وكل مصدر متعلم عليه الترخيص. تحقق من المصدر قبل النشر دايمًا.", "practice": null, "platform": "GitHub", "paid": false}, {"id": "l97", "num": null, "stage": 11, "creator": "Roses on Academy", "meta": "ويب — إنجليزي — مجاني", "title": "أدوات AI في ورك فلو المونتاج", "url": "https://rosesonacademy.com/blog/best-ai-tools-for-video-editors", "note": "ابدأ بـAI جوه Premiere: تفريغ وقص بالنص وكابشن وتنضيف صوت، مع مراجعة بشرية.", "practice": null, "platform": "ويب", "paid": false}, {"id": "l98", "num": null, "stage": 11, "creator": "FrameSafeKit", "meta": "ويب — إنجليزي — مجاني", "title": "مواصفات تصدير TikTok وReels وShorts 2026", "url": "https://framesafekit.com/guides/best-export-settings-tiktok-reels-shorts-2026/", "note": "جدول مقارنة محدث، وراجع إعداد الرفع بأعلى جودة في التطبيق.", "practice": null, "platform": "ويب", "paid": false}, {"id": "l99", "num": null, "stage": 11, "creator": "Solo Content Tools", "meta": "ويب — إنجليزي — مجاني", "title": "تنظيم وأرشفة ونسخ احتياطي", "url": "https://solocontenttools.com/guides/organize-back-up-media-files", "note": "قاعدة 3-2-1، ومزامنة الكلاود مش نسخ احتياطي.", "practice": null, "platform": "ويب", "paid": false}, {"id": "l100", "num": null, "stage": 12, "creator": "aayusucks", "meta": "إنجليزي — 11,100 مشترك", "title": "Typography Masterclass", "url": "https://www.youtube.com/watch?v=BWRdNeNkph4", "note": "تعليق بـ123 لايك: ده مش فيديو، ده بكالوريوس 4 سنين في فيديو واحد.", "practice": "اختار خطين بس لريلزك وحدد وزن كل استخدام.", "platform": "YouTube", "paid": false}, {"id": "l101", "num": null, "stage": 12, "creator": "Hamza Imtiaz", "meta": "هندي/إنجليزي — 4,740 مشترك", "title": "سر تركيبات الألوان", "url": "https://www.youtube.com/watch?v=75DRjWzI6DA", "note": "309,138 مشاهدة. تعليق: شرح نظرية الألوان جميل ومفيد جدًا.", "practice": "باليتة ثابتة من 4 ألوان لستايل النوت بوك.", "platform": "YouTube", "paid": false}, {"id": "l102", "num": null, "stage": 12, "creator": "Koncepto", "meta": "إسباني — 239,000 مشترك", "title": "فن تحريك أي حاجة", "url": "https://www.youtube.com/watch?v=SV8QxO3DTUM", "note": "استثناء أكبر لأن شرحه استثنائي: تعليق بـ420 لايك إنه أول مرة يفهم أنيميشن AE بسهولة، وتعليق تاني إن 4 سنين جامعة ما شرحتش زيه في 12 دقيقة.", "practice": null, "platform": "YouTube", "paid": false, "big": true}, {"id": "l103", "num": null, "stage": 12, "creator": "chachomotion", "meta": "إسباني — 197,000 مشترك", "title": "10 مبادئ أنيميشن في After Effects", "url": "https://www.youtube.com/watch?v=lWZ9j6K2Lxc", "note": "تعليق بـ204 لايك على جودة الشرح والتفاصيل. استثناء أكبر لنفس السبب.", "practice": null, "platform": "YouTube", "paid": false, "big": true}, {"id": "l104", "num": null, "stage": 12, "creator": "Envato Tuts+", "meta": "ويب/YouTube — إنجليزي — مجاني", "title": "أساسيات التصميم الجرافيكي", "url": "https://www.classcentral.com/course/youtube-learn-the-fundamentals-of-graphic-design-with-envato-tuts-260283", "note": "مبادئ تصميم وتكوين وألوان وتايبوجرافي وتسلسل بصري في كورسات مجانية قصيرة.", "practice": null, "platform": "ويب", "paid": false}, {"id": "l105", "num": null, "stage": 13, "creator": "Advanced Indie VFX", "meta": "إنجليزي — 2,490 مشترك", "title": "Green Screen Keying متقدم", "url": "https://www.youtube.com/watch?v=K-uOFPoIm6U", "note": "135,729 مشاهدة. تعليق بـ54 لايك: ده فعلًا متقدم، مش زي اللي بيقولوا متقدم وهم أساسي.", "practice": null, "platform": "YouTube", "paid": false}, {"id": "l106", "num": null, "stage": 13, "creator": "Lines To Designs", "meta": "إنجليزي — 50,500 مشترك", "title": "7 أسرار Roto Brush", "url": "https://www.youtube.com/watch?v=s8oL-rS29fc", "note": "تعليقات: وفرت عليّ وقت ودموع، و«GAME CHANGER».", "practice": null, "platform": "YouTube", "paid": false}, {"id": "l107", "num": null, "stage": 13, "creator": "Michael Ponch", "meta": "إنجليزي — 58,800 مشترك", "title": "تتبع حركة أجسام سريعة بدقة", "url": "https://www.youtube.com/watch?v=WawjlluIek8", "note": "تعليق: كل ثانية كانت تستاهل المشاهدة.", "practice": null, "platform": "YouTube", "paid": false}, {"id": "l108", "num": null, "stage": 13, "creator": "Keyframe Academy", "meta": "إنجليزي — 91,900 مشترك", "title": "ريجينج أي شخصية بـDUIK", "url": "https://www.youtube.com/watch?v=9De7K0-ujOo", "note": "تعليق: من أفضل دروس الموضوع، وقناتك كنز لمتعلم الأنيميشن. مهم لشخصية الممرض المتكررة.", "practice": null, "platform": "YouTube", "paid": false}, {"id": "l109", "num": null, "stage": 13, "creator": "Jafar Fazel", "meta": "إنجليزي/فارسي — 69,600 مشترك", "title": "DUIK Angela من غير كي فريمز", "url": "https://www.youtube.com/watch?v=66ytktbd7BE", "note": "تعليق: الريجينج بقى أسهل مما توقعت.", "practice": null, "platform": "YouTube", "paid": false}, {"id": "l110", "num": null, "stage": 13, "creator": "Adobe Learn", "meta": "ويب — إنجليزي — مجاني رسمي", "title": "روتوسكوب في After Effects", "url": "https://www.adobe.com/learn/after-effects/web/rotoscoping", "note": "درس رسمي بملف مشروع، من غير دليل تعليقات لأنه مصدر رسمي.", "practice": null, "platform": "ويب", "paid": false}, {"id": "l111", "num": null, "stage": 13, "creator": "Creation Effects", "meta": "Vimeo — إنجليزي", "title": "ماسك شخص متحرك بـRotobrush", "url": "https://vimeo.com/1184824060", "note": "فصل شخص وتحويله لماسك قابل لإعادة الاستخدام.", "practice": null, "platform": "Vimeo", "paid": false}, {"id": "l145", "num": null, "stage": 14, "creator": "TubeLab", "meta": "إنجليزي — 9,550 مشترك", "title": "قراءة منحنى الاحتفاظ", "url": "https://www.youtube.com/watch?v=XizVX2Nhk7c", "note": "تعليق: أخيرًا فهمت أنهي أجزاء في فيديوهاتي مش شغالة.", "practice": "افتح تحليلات ريل عندك وحدد ثانية أكبر هبوط في الاحتفاظ، واكتب سببها وعلاجها في الريل الجاي.", "platform": "YouTube", "paid": false}, {"id": "l146", "num": null, "stage": 14, "creator": "Dats It Agency", "meta": "إنجليزي — 631 مشترك", "title": "تحليلات Instagram من الصفر", "url": "https://www.youtube.com/watch?v=LS-psNv-Z2E", "note": "تعليق: مباشر وفي الصميم، شكرًا.", "practice": "سجّل 3 أرقام من آخر ريل: الوصول والحفظ والمشاركة، واختار رقم واحد بس تحسّنه الأسبوع ده.", "platform": "YouTube", "paid": false}, {"id": "l147", "num": null, "stage": 14, "creator": "Mohamed Khaled", "meta": "عربي — 7,270 مشترك", "title": "إزاي تسيطر على عقل المشاهد بالمونتاج", "url": "https://www.youtube.com/watch?v=exbayUuNN-I", "note": "معلق قال طبقها فجاب 120 ألف مشاهدة في 20 ساعة. نقد: موسيقى الخلفية مزعجة عند البعض.", "practice": "طبّق مبدأ واحد منه على أول 10 ثواني من ريلك الجاي وقارن إحساس الاحتفاظ قبل وبعد.", "platform": "YouTube", "paid": false}, {"id": "l148", "num": null, "stage": 14, "creator": "Chris Chung", "meta": "إنجليزي — Instagram — 190 ألف متابع", "title": "إطار الأسطر الثلاثة لخطف الانتباه", "url": "https://www.instagram.com/reel/DZsHFqzBhLR/", "note": "كبير لكن إجماع التعليقات إنه عبقري والفيديو نفسه خطف انتباههم.", "practice": "اكتب هوك ريلك الجاي في 3 أسطر قبل ما تسجّل، واقراه بصوت عالي.", "platform": "Instagram", "paid": false, "big": true}, {"id": "l149", "num": null, "stage": 14, "creator": "Sydney Mohni", "meta": "إنجليزي — 16,600 مشترك", "title": "سكريبت UGC يبيع", "url": "https://www.youtube.com/watch?v=pP0CCFqE7KE", "note": "تعليق: أفضل معلمة، بتفكك الموضوع بشكل ما سمعتوش قبل كده.", "practice": "اكتب سكريبت إعلان 30 ثانية لخدمة المونتاج بتاعتك كأنك عميل بيحكي تجربته.", "platform": "YouTube", "paid": false}, {"id": "l150", "num": null, "stage": 14, "creator": "Fraser Cottrell", "meta": "إنجليزي — 36,700 مشترك", "title": "سكريبتات إعلانات Meta", "url": "https://www.youtube.com/watch?v=KKp3rA0QK9A", "note": "تعليق: أول مرة أعلق على يوتيوب، حسابك مصدر معلومات عظيم.", "practice": "حوّل سكريبت ريل تعليمي عندك لنسخة إعلانية: هوك واحد وCTA واحد في الآخر.", "platform": "YouTube", "paid": false}, {"id": "l151", "num": null, "stage": 14, "creator": "I7TRAF", "meta": "عربي — 53,600 مشترك", "title": "الجمهور المستهدف وشخصية العميل", "url": "https://www.youtube.com/watch?v=zgRf0jmO_3E", "note": "تعليق: المحتوى رائع جدًا، بس الصوت محتاج نقاء.", "practice": "اكتب شخصية عميل واحدة لخدمتك: مشكلته، خوفه، والنتيجة اللي عايزها.", "platform": "YouTube", "paid": false}, {"id": "l152", "num": null, "stage": 14, "creator": "Gustavo Miller", "meta": "Domestika — مدفوع", "title": "التسويق بالمحتوى من التخطيط للتنفيذ", "url": "https://www.domestika.org/en/courses/2960-content-marketing-from-planning-to-execution/pg_1", "note": "5,372 طالب وتقييم 4.9 من 134.", "practice": null, "platform": "Domestika", "paid": true}, {"id": "l153", "num": null, "stage": 14, "creator": "Guillermo Parra López", "meta": "Domestika — مدفوع", "title": "ترجمة فيديوهات السوشيال ميديا", "url": "https://www.domestika.org/en/courses/5008-subtitling-videos-for-social-media", "note": "تقييم 5.0 من 8 مراجعات، عينة صغيرة.", "practice": null, "platform": "Domestika", "paid": true}, {"id": "l154", "num": null, "stage": 14, "creator": "Marco Zivieri", "meta": "برتغالي — 1,040 مشترك", "title": "لغة إشارة في الفيديو", "url": "https://www.youtube.com/watch?v=QhujMdN7ZOk", "note": "Accessibility عملي بإضافة مجانية.", "practice": "راجع ريل عندك بعين اللي بيتفرج من غير صوت: الكابشن واضح وكبير وكافي لوحده؟", "platform": "YouTube", "paid": false}, {"id": "l155", "num": null, "stage": 14, "creator": "Jason Roberts Video", "meta": "إنجليزي — 38,600 مشترك", "title": "تعليق صوتي AI بموافقة صاحبه", "url": "https://www.youtube.com/watch?v=tRvmJlm42tk", "note": "أخلاقيات وترخيص أصوات الذكاء الاصطناعي.", "practice": "اكتب قاعدة لنفسك: إمتى تستخدم صوت AI وإمتى لأ، ووثّق الموافقة والترخيص قبل أي شغل عميل.", "platform": "YouTube", "paid": false}, {"id": "l156", "num": null, "stage": 15, "creator": "The Futur", "meta": "إنجليزي — 2,830,000 مشترك", "title": "البراند يعني إيه في 4 دقايق", "url": "https://www.youtube.com/watch?v=sO4te2QNsHY", "note": "كبير بإجماع: تعليق بـ2,700 لايك أخيرًا لقى الإجابة.", "practice": "اكتب جملة واحدة: إنت بتساعد مين يعمل إيه، وخليها مرجع كل ريل.", "platform": "YouTube", "paid": false, "big": true}, {"id": "l157", "num": null, "stage": 15, "creator": "valenciacreative", "meta": "إسباني — 17,300 مشترك", "title": "بناء هوية بصرية خطوة بخطوة", "url": "https://www.youtube.com/watch?v=A4wBq1D6lt4", "note": "تعليق: ممتاز ولسه مستنيين الجزء التاني.", "practice": "اجمع ألوان وخطوط وستايل ريلزك في صفحة هوية واحدة ترجعلها كل مرة.", "platform": "YouTube", "paid": false}, {"id": "l158", "num": null, "stage": 15, "creator": "Lenka Studio", "meta": "ويب — إنجليزي — مجاني", "title": "Motion Design System", "url": "https://lenkastudio.com/blog/how-to-build-motion-design-system-for-web-ui", "note": "Motion Tokens تحول ستايلك من ذوق لنظام. دليل من غير تعليقات.", "practice": "حدد 3 مدد حركة ثابتة ومنحنيين Easing واعتبرهم نظام الحركة بتاعك.", "platform": "ويب", "paid": false}, {"id": "l159", "num": null, "stage": 15, "creator": "Map Crow", "meta": "إنجليزي — 105,000 مشترك", "title": "تصميم شخصية بالإيماءة ولغة الجسد", "url": "https://www.youtube.com/watch?v=JJYz76bEBHs", "note": "تعليق بـ2,100 لايك عن جدة الطرح.", "practice": "ارسم شخصيتك في 4 إيماءات: شرح، مفاجأة، تأكيد، تحذير.", "platform": "YouTube", "paid": false, "big": true}, {"id": "l160", "num": null, "stage": 15, "creator": "Joshua Adeoye", "meta": "إنجليزي — 56,000 مشترك", "title": "Model Sheets احترافية", "url": "https://www.youtube.com/watch?v=qO1DZCi27Xg", "note": "تثبيت شكل الشخصية من حلقة لحلقة. تعليق بـ836 لايك.", "practice": "اعمل Model Sheet لشخصيتك: وش وجنب والتعبيرات الأساسية، عشان ما تتغيرش من حلقة لحلقة.", "platform": "YouTube", "paid": false}, {"id": "l161", "num": null, "stage": 15, "creator": "Ben Marriott", "meta": "إنجليزي — 928,000 مشترك", "title": "من Illustrator لـAfter Effects", "url": "https://www.youtube.com/watch?v=WSwkvZVvsj0", "note": "كبير بإجماع، ورك فلو رسم لتحريك كامل.", "practice": "ارسم عنصر واحد في Illustrator بطبقات مسماة وحرّكه في After Effects.", "platform": "YouTube", "paid": false, "big": true}, {"id": "l162", "num": null, "stage": 15, "creator": "Save It In Post", "meta": "إنجليزي — 3,830 مشترك", "title": "زوايا كاميرا في الستوري بورد", "url": "https://www.youtube.com/watch?v=b_XbzgpN2xY", "note": "تعليق بـ100 لايك: بتعلم كتير جدًا.", "practice": "ارسم ستوري بورد 6 لوحات بزوايا مختلفة قبل مونتاج ريلك الجاي.", "platform": "YouTube", "paid": false}, {"id": "l163", "num": null, "stage": 15, "creator": "Fructus Illustrations", "meta": "إنجليزي — 85,300 مشترك", "title": "إزاي تلاقي أسلوبك الفني", "url": "https://www.youtube.com/watch?v=jgaS17SWniM", "note": "توقيع بصري شخصي بالممارسة.", "practice": "اختار 3 عناصر بصرية تكررها في كل ريل لحد ما تبقى بصمتك.", "platform": "YouTube", "paid": false}, {"id": "l164", "num": null, "stage": 15, "creator": "Carlos Dordelly", "meta": "Domestika — مدفوع", "title": "إخراج فني لقناة يوتيوب", "url": "https://www.domestika.org/es/courses/604-direccion-de-arte-para-tu-canal-de-youtube", "note": "1,866 طالب وتقييم 5.0 من 54.", "practice": null, "platform": "Domestika", "paid": true}, {"id": "l165", "num": null, "stage": 15, "creator": "Laura Ewing Ferrer", "meta": "Domestika — مدفوع", "title": "خلق شخصية للأنيميشن", "url": "https://www.domestika.org/en/courses/1642-character-creation-for-animation-shapes-color-and-expression", "note": "9,094 طالب وتقييم 5.0 من 309.", "practice": null, "platform": "Domestika", "paid": true}, {"id": "l166", "num": null, "stage": 15, "creator": "Smog", "meta": "Domestika — مدفوع", "title": "سرد للأنيميشن والموشن", "url": "https://www.domestika.org/en/courses/433-storytelling-for-animation-and-motion-design/pg_1", "note": "4,249 طالب وتقييم 4.8 من 192.", "practice": null, "platform": "Domestika", "paid": true}, {"id": "l167", "num": null, "stage": 16, "creator": "Ben Pownall", "meta": "إنجليزي — 28 مشترك", "title": "Continuity Editing", "url": "https://www.youtube.com/watch?v=SORl_nQbzOY", "note": "مثال عملي قصير، دليل تعليقات محدود.", "practice": "ركّب مشهد قصير بقصات تحافظ على اتجاه الحركة والمكان من لقطة للتانية.", "platform": "YouTube", "paid": false}, {"id": "l168", "num": null, "stage": 16, "creator": "مدرسة المونتاج", "meta": "عربي — 34,900 مشترك", "title": "تأثير كوليشوف", "url": "https://www.youtube.com/watch?v=4lCWcyVDA2U", "note": "تعليق: إنت مبدع ومظلوم في المشاهدات.", "practice": "نفس لقطة الوش حط بعدها 3 لقطات مختلفة، وشوف المعنى بيتغير إزاي كل مرة.", "platform": "YouTube", "paid": false}, {"id": "l169", "num": null, "stage": 16, "creator": "Nitty Gritty Studios", "meta": "إنجليزي — 2,990 مشترك", "title": "أنواع مونتاج آيزنشتاين", "url": "https://www.youtube.com/watch?v=NtnTs90knro", "note": "تعليق بـ116 لايك: احتجته للكلاس، الأصل كان ملخبط.", "practice": "طبّق نوع مونتاج واحد منهم على مشهد تعليمي 15 ثانية.", "platform": "YouTube", "paid": false}, {"id": "l170", "num": null, "stage": 16, "creator": "Lucas Morata", "meta": "فرنساوي — 329 مشترك", "title": "نظريات آيزنشتاين على أفلام حديثة", "url": "https://www.youtube.com/watch?v=xcE8u8qnK8c", "note": "تعليق: أخيرًا قناة تعلمنا سينما بجد. بيتكلم بسرعة.", "practice": "حلل مشهد من فيلم حديث واكتب: أنهي نظرية منهم شغالة فيه؟", "platform": "YouTube", "paid": false}, {"id": "l171", "num": null, "stage": 16, "creator": "Hassan", "meta": "عربي — 6,550 مشترك", "title": "الإطار والتكوين السينمائي", "url": "https://www.youtube.com/watch?v=BWbnyn59NXw", "note": "تعليق: من أمتع حلقات التصوير.", "practice": "أعد تكوين كادر ريل واحد بقاعدة من الدرس وقارن قبل وبعد جنب بعض.", "platform": "YouTube", "paid": false}, {"id": "l172", "num": null, "stage": 16, "creator": "StudioBinder", "meta": "إنجليزي — 2.29 مليون مشترك", "title": "أحجام اللقطات كلها", "url": "https://www.youtube.com/watch?v=AyML8xuKfoc", "note": "كبير بإجماع ملايين المشاهدات.", "practice": "صوّر نفس الجملة بـ3 أحجام لقطة واختار الأنسب للإحساس اللي عايزه.", "platform": "YouTube", "paid": false, "big": true}, {"id": "l173", "num": null, "stage": 16, "creator": "Cutting Concepts", "meta": "إنجليزي — 15,100 مشترك", "title": "قاعدة والتر ميرش الستة", "url": "https://www.youtube.com/watch?v=zK-S_ZCdeQE", "note": "تعليق بـ49 لايك: قناتك منجم دهب.", "practice": "قيّم قصّة واحدة عندك بالمعايير الستة واكتب أنهي معيار كسب وليه.", "platform": "YouTube", "paid": false}, {"id": "l174", "num": null, "stage": 16, "creator": "StudioBinder", "meta": "إنجليزي — كبير بإجماع", "title": "6 طرق لمونتاج أي مشهد", "url": "https://www.youtube.com/watch?v=FVR8zz8ci2k", "note": "قرب مليوني مشاهدة على درس نظري.", "practice": "عدّل نفس المشهد بطريقتين مختلفتين من الستة وقارن الإحساس.", "platform": "YouTube", "paid": false, "big": true}, {"id": "l175", "num": null, "stage": 16, "creator": "Omar Sherien", "meta": "عربي — 49,000 مشترك", "title": "رحلة في عقل المونتير", "url": "https://www.youtube.com/watch?v=2GQ1oRqRXLQ", "note": "تعليق: بفتح الفيديو بورقة وقلم.", "practice": "اكتب 5 قرارات مونتاج من الفيديو هتجرّبها في ريلك الجاي.", "platform": "YouTube", "paid": false}, {"id": "l176", "num": null, "stage": 16, "creator": "Mat Vision", "meta": "إنجليزي — 7,700 مشترك", "title": "سر مونتاج الفيديو السينمائي", "url": "https://www.youtube.com/watch?v=AIR1L32nJMQ", "note": "تعليق: ده دهب، الراجل ده جه منين.", "practice": "طبّق سر واحد منه على مقطع 20 ثانية من غير إفكتات زيادة.", "platform": "YouTube", "paid": false}, {"id": "l177", "num": null, "stage": 16, "creator": "Austen Menges", "meta": "إنجليزي — 31,600 مشترك", "title": "إزاي المحترفين يمنتجوا إعلانات", "url": "https://www.youtube.com/watch?v=pj6JEtn9PSQ", "note": "صاحب الإعلان نفسه شكره.", "practice": "فكك إعلان 30 ثانية: الهوك، الإيقاع، ولحظة البيع بالثانية.", "platform": "YouTube", "paid": false}, {"id": "l178", "num": null, "stage": 16, "creator": "Juanmi Cristóbal", "meta": "Domestika — مدفوع", "title": "مونتاج وسرد أفلام قصيرة", "url": "https://www.domestika.org/en/courses/1082-audiovisual-editing-and-narrative-for-short-films", "note": "6,928 طالب وتقييم 4.9 من 212.", "practice": null, "platform": "Domestika", "paid": true}, {"id": "l179", "num": null, "stage": 16, "creator": "César Pesquera", "meta": "Domestika — مدفوع", "title": "مقدمة إخراج سينمائي", "url": "https://www.domestika.org/en/courses/1607-introduction-to-film-direction", "note": "9,343 طالب وتقييم 5.0 من 222.", "practice": null, "platform": "Domestika", "paid": true}, {"id": "l180", "num": null, "stage": 17, "creator": "Ae Blues", "meta": "إنجليزي — 1,220 مشترك", "title": "Color Managed Workflows وACES", "url": "https://www.youtube.com/watch?v=lns6AuJzBnI", "note": "تعليق: مستخدم AE من 10 سنين قال الفيديو فجّر عقله.", "practice": "ظبّط إعدادات إدارة الألوان في مشروع تجريبي وقارن التصدير قبل وبعد.", "platform": "YouTube", "paid": false}, {"id": "l181", "num": null, "stage": 17, "creator": "Animoplex", "meta": "ويب — إنجليزي — مجاني", "title": "World of Expressions", "url": "https://www.animoplex.com/php/privacy/learn/expressions.html", "note": "مسار مرقم 101-507 لبناء قوالب قابلة لإعادة الاستخدام.", "practice": "امشِ أول مستويين من المسار وطبّق إكسبريشن واحد على قالبك.", "platform": "ويب", "paid": false}, {"id": "l182", "num": null, "stage": 17, "creator": "NT Productions", "meta": "إنجليزي — 21K مشترك", "title": "بناء Plugin من الصفر", "url": "https://www.youtube.com/watch?v=gilpHirsXQA", "note": "ابنِ أدواتك بنفسك.", "practice": "حدد خطوة بتكررها في كل ريل وفكّر إزاي تخليها زر واحد.", "platform": "YouTube", "paid": false}, {"id": "l183", "num": null, "stage": 17, "creator": "Motion Boutique", "meta": "ويب — إنجليزي — مجاني", "title": "محاكاة فيزياء 3D في After Effects", "url": "https://www.motionboutique.com/learn/physicsbased-3d-car-drift-in-after-effects", "note": "Newton مدفوع.", "practice": "جرّب محاكاة سقوط عنصر واحد، ولو الأداة مدفوعة نفّذ نفس الحركة يدويًا بالكي فريمز.", "platform": "ويب", "paid": false}, {"id": "l184", "num": null, "stage": 17, "creator": "ShiveringCactus", "meta": "ويب — إنجليزي — مجاني", "title": "Trapcode Particular Galaxy", "url": "https://shiveringcactus.net/particular-galaxy", "note": "مع بديل مجاني CC Particle World.", "practice": "اعمل خلفية بارتيكلز خفيفة بالبديل المجاني لريل واحد.", "platform": "ويب", "paid": false}, {"id": "l185", "num": null, "stage": 17, "creator": "RocketLasso", "meta": "إنجليزي — 30K مشترك", "title": "Cinema 4D Dynamics", "url": "https://www.youtube.com/c/rocketlasso/", "note": "محاكاة حقيقية وإصلاح انفجارها.", "practice": "جرّب محاكاة بسيطة ووثّق إيه اللي بوّظها وإزاي صلحته.", "platform": "YouTube", "paid": false}, {"id": "l186", "num": null, "stage": 17, "creator": "Blender Guru", "meta": "إنجليزي — 3.45M مشترك", "title": "Geometry Nodes", "url": "https://www.youtube.com/watch?v=TLrA6eJOfqk", "note": "كبير بإجماع: تعليق بـ4,000 لايك إن دروسه 80% من معرفته.", "practice": "اعمل عنصر 3D بسيط بـGeometry Nodes وحطه في مشهد تعليمي.", "platform": "YouTube", "paid": false, "big": true}, {"id": "l187", "num": null, "stage": 17, "creator": "Video Copilot", "meta": "إنجليزي — 784K مشترك", "title": "City Destruction VFX", "url": "https://www.youtube.com/watch?v=ZiXdcziloG8", "note": "كبير بإجماع، مرجع كومبوزيتنج سينمائي.", "practice": "خد تقنية كومبوزيتنج واحدة من الدرس وطبّقها على مشهد صغير عندك.", "platform": "YouTube", "paid": false, "big": true}, {"id": "l188", "num": null, "stage": 17, "creator": "Boris FX", "meta": "إنجليزي — 315K مشترك", "title": "Mocha AE كامل", "url": "https://www.youtube.com/watch?v=TF3XVBy6sD4", "note": "Planar Tracking احترافي، Mocha Pro مدفوع.", "practice": "تتبّع سطح مستوٍ في مقطع وحط عليه نص أو صورة ثابتة ما تهتزش.", "platform": "YouTube", "paid": false, "big": true}, {"id": "l189", "num": null, "stage": 17, "creator": "The Post Flow", "meta": "ويب — إنجليزي — مجاني", "title": "Delivery Specs Cheat Sheet", "url": "https://thepostflow.com/filmmaker-resources/delivery-specs-cheat-sheet/", "note": "QC وتسليم بث ومنصات، دليل من غير تعليقات.", "practice": "اعمل جدول مواصفات تسليمك لكل منصة واحفظه مع قالب الشغل.", "platform": "ويب", "paid": false}, {"id": "l190", "num": null, "stage": 17, "creator": "Post.mov", "meta": "ويب — إنجليزي — مجاني", "title": "QC Checklist قبل التسليم", "url": "https://post.mov/articles/qc-checklist-before-delivery", "note": "دليل عملي من غير تعليقات.", "practice": "امشِ على التشيك ليست بند بند قبل تصدير ريلك الجاي.", "platform": "ويب", "paid": false}, {"id": "l191", "num": null, "stage": 17, "creator": "دليل ثيبس", "meta": "ويب — عربي — مجاني", "title": "تنظيم مشروع المونتاج والأرشفة", "url": "https://thebes.international/guide/editing-project-organization.html", "note": "هيكل مجلدات وقاعدة 3-2-1.", "practice": "أعد تنظيم فولدر مشروع حالي بالهيكل ده واعمل نسخة احتياطية منه.", "platform": "ويب", "paid": false}, {"id": "l192", "num": null, "stage": 17, "creator": "Erich Gordon", "meta": "Domestika — مدفوع", "title": "حروف 3D متحركة بـX-Particles", "url": "https://www.domestika.org/en/courses/1648-animated-3d-lettering-with-x-particles", "note": "تقييم 5.0 من 34.", "practice": null, "platform": "Domestika", "paid": true}, {"id": "l193", "num": null, "stage": 17, "creator": "Ruan Lotter", "meta": "Udemy — مدفوع", "title": "Blender وAfter Effects VFX Masterclass", "url": "https://www.udemy.com/course/blender-aftereffects-vfx/", "note": "1,493 متعلم وتقييم 4.5 من 226.", "practice": null, "platform": "Udemy", "paid": true}, {"id": "l194", "num": null, "stage": 18, "creator": "Video Tech Explained", "meta": "إنجليزي — 28,700 مشترك", "title": "المساحات اللونية من الصفر", "url": "https://www.youtube.com/watch?v=99v96TL-tuY", "note": "تعليق بـ97 لايك: لخصت مئات ساعات ماستركلاس في فيديو.", "practice": "اكتب الفرق بين sRGB وRec.709 بجملتك، واعرف تصديرك بيطلع بأنهي واحدة.", "platform": "YouTube", "paid": false}, {"id": "l195", "num": null, "stage": 18, "creator": "Jason Druss", "meta": "إنجليزي — 2,570 مشترك", "title": "Color Management في Premiere", "url": "https://www.youtube.com/watch?v=TiW9W1fWxcA", "note": "تعليق: أخيرًا إصلاح الجاما الحقيقي بعد 10 سنين حلول التفافية.", "practice": "قارن نفس التصدير قبل وبعد ظبط إدارة الألوان على موبايل وكمبيوتر.", "platform": "YouTube", "paid": false}, {"id": "l196", "num": null, "stage": 18, "creator": "Sjoerd Wess", "meta": "إنجليزي — 40,800 مشترك", "title": "إضاءة Talking Head سينمائية", "url": "https://www.youtube.com/watch?v=tq6Xt8SpCGU", "note": "تعليق: أحسن فيديو How to شفته في حياتي.", "practice": "صوّر وشك بإضاءة واحدة من الجنب وقارنها بإضاءة وش مباشرة.", "platform": "YouTube", "paid": false}, {"id": "l197", "num": null, "stage": 18, "creator": "نعيم كريم الدين", "meta": "عربي — 14,500 مشترك", "title": "إضاءة احترافية بالموبايل", "url": "https://www.youtube.com/watch?v=8jQlRwxiCGg", "note": "تعليق: شرح مبسط وواضح، انت كيف مو مشهور.", "practice": "صوّر مقطع بالموبايل جنب شباك وطبّق توزيع الإضاءة من الدرس.", "platform": "YouTube", "paid": false}, {"id": "l198", "num": null, "stage": 18, "creator": "O-Side Media", "meta": "إنجليزي — 1,970 مشترك", "title": "تصوير آيفون احترافي", "url": "https://www.youtube.com/watch?v=ivaDXmeUBhs", "note": "تعليق: سعيد إني لقيت الفيديو ده.", "practice": "صوّر 15 ثانية بإعدادات يدوية وقارنها بنفس اللقطة أوتوماتيك.", "platform": "YouTube", "paid": false}, {"id": "l199", "num": null, "stage": 18, "creator": "Nicholas James Johnson", "meta": "إنجليزي — 21,200 مشترك", "title": "أي عدسة لوجهك", "url": "https://www.youtube.com/watch?v=R1dO8YQeb64", "note": "تعليق بـ64 لايك: أفيد من مية فيديو سيت أب.", "practice": "جرّب بعدين مختلفين عن الكاميرا ولاحظ تشوه الوش بيقل إمتى.", "platform": "YouTube", "paid": false}, {"id": "l200", "num": null, "stage": 18, "creator": "Never fStop", "meta": "إنجليزي — 26,400 مشترك", "title": "عمق الميدان بأمثلة حقيقية", "url": "https://www.youtube.com/watch?v=6DZiJrL_9tU", "note": "تعليق بـ52 لايك عن فايدته للمبتدئ.", "practice": "صوّر نفس الكادر بفتحتين مختلفتين ولاحظ الخلفية بتتغير إزاي.", "platform": "YouTube", "paid": false}, {"id": "l201", "num": null, "stage": 18, "creator": "StudioBinder", "meta": "إنجليزي — كبير بإجماع", "title": "دليل حركة الكاميرا", "url": "https://www.youtube.com/watch?v=IiyBo-qLDeM", "note": "تعليق بـ3,600 لايك: اتعلمت أكتر من مدرسة السينما.", "practice": "نفّذ حركتين كاميرا مختلفتين على نفس الجملة وقارن الإحساس.", "platform": "YouTube", "paid": false, "big": true}, {"id": "l202", "num": null, "stage": 18, "creator": "Darren Mostyn", "meta": "إنجليزي — 264,000 مشترك", "title": "قراءة الـScopes فعلًا", "url": "https://www.youtube.com/watch?v=6m3AR-hNsSw", "note": "كبير بإجماع، شرح Resolve والمفاهيم بتنتقل لـPremiere.", "practice": "افتح Waveform لريل عندك وحدد مكان الأبيض والأسود قبل أي تلوين.", "platform": "YouTube", "paid": false, "big": true}, {"id": "l203", "num": null, "stage": 18, "creator": "James Prince", "meta": "إنجليزي — 38,100 مشترك", "title": "Scopes وخط الجلد في Premiere", "url": "https://www.youtube.com/watch?v=NdvAE51qvvo", "note": "تعليق: خط الجلد مشروح بإتقان.", "practice": "ظبّط لون بشرة على الـVectorscope لحد ما يقرب من خط الجلد.", "platform": "YouTube", "paid": false}, {"id": "l204", "num": null, "stage": 18, "creator": "Evan Schneider", "meta": "إنجليزي — 31,500 مشترك", "title": "HDR وتصدير للريلز", "url": "https://www.youtube.com/watch?v=dTDhnDds4qU", "note": "تعليق: أحسن فيديو HDR من غير منازع.", "practice": "صدّر نسختين SDR وHDR وقارنهم على موبايلك قبل ما تعتمد واحدة.", "platform": "YouTube", "paid": false}, {"id": "l205", "num": null, "stage": 18, "creator": "InLightVFX", "meta": "إنجليزي — 85,300 مشترك", "title": "ACES في After Effects", "url": "https://www.youtube.com/watch?v=x2sx-P5f-iM", "note": "تعليق: أنقذت حياتي، أول شرح مفهوم.", "practice": "حوّل مشروع تجريبي لـACES وقارن نتيجة التلوين قبل وبعد.", "platform": "YouTube", "paid": false}, {"id": "l112", "num": null, "stage": 19, "creator": "HypheMotion", "meta": "ويب — إنجليزي — مجاني", "title": "ستوري بورد فيديو تعليمي خطوة بخطوة", "url": "https://www.hyphemotion.com/how-to-storyboard-an-explainer-video/", "note": "8-14 لوحة لدقيقة واحدة، وكل لوحة فيها وقت وصورة وحركة ونص وصوت. دليل ويب من غير تعليقات.", "practice": null, "platform": "ويب", "paid": false}, {"id": "l113", "num": null, "stage": 19, "creator": "Kaysar Daou", "meta": "ويب — إنجليزي — مجاني", "title": "من السكريبت للشاشة", "url": "https://kaysardaou.com/brand-film-storyboard/", "note": "سكريبت، Beats، Style Frames، Animatic، وتخطيط نسخ كل منصة من أول يوم.", "practice": null, "platform": "ويب", "paid": false}, {"id": "l114", "num": null, "stage": 20, "creator": "MotionBoat", "meta": "إنجليزي — 2,810 مشترك", "title": "تتبع شاشة خضراء بـMocha", "url": "https://www.youtube.com/watch?v=ejKgmlYmQe8", "note": "تعليق: أنقذت شغلي حرفيًا بعد ما دروس تانية ما نفعتش.", "practice": null, "platform": "YouTube", "paid": false}, {"id": "l115", "num": null, "stage": 20, "creator": "La Pestaña de Edición", "meta": "إسباني — 4,040 مشترك", "title": "روتوسكوب نظيف ومباشر", "url": "https://www.youtube.com/watch?v=aT-Zo2Uu1bM", "note": "تعليق: من غير لف أو طرق مستحيلة، شكرًا.", "practice": null, "platform": "YouTube", "paid": false}, {"id": "l116", "num": null, "stage": 20, "creator": "Eduardo Pablos", "meta": "Instagram — إسباني — 48 ألف متابع", "title": "كومبوزيتنج كامل في ريل", "url": "https://www.instagram.com/reel/DcMrZqVxR_z/", "note": "Keylight ومطابقة لون وروتو وظلال وMocha. تحفظ: يعرض المنطق أكثر من درس طويل.", "practice": null, "platform": "Instagram", "paid": false}, {"id": "l117", "num": null, "stage": 20, "creator": "MotionSpark", "meta": "إنجليزي — 25,100 مشترك", "title": "ريج شخصية كامل بـDuik Angela", "url": "https://www.youtube.com/watch?v=w4gtIjj48T4", "note": "مع Walk Cycle أوتوماتيكي، والأداة مجانية.", "practice": null, "platform": "YouTube", "paid": false}, {"id": "l118", "num": null, "stage": 20, "creator": "Megan Friesth", "meta": "Skillshare — مدفوع", "title": "Limber: ريجينج وحركة ثانوية", "url": "https://www.skillshare.com/en/referrals/class?teacherRef=3372462&t=Limber-Character-Rigging-to-Secondary-Animation-in-After-Effects&sku=1748503528", "note": "1,378 طالب. خبرتها في أنيميشن تعليمي صحي، قريبة من شخصية الممرض. ابدأ بـLimber Lite المجاني.", "practice": null, "platform": "Skillshare", "paid": true}, {"id": "l119", "num": null, "stage": 20, "creator": "Fraser Davidson", "meta": "Skillshare — مدفوع", "title": "تعبيرات وجه بـJoysticks n Sliders", "url": "https://www.skillshare.com/en/classes/character-animation-creating-authentic-facial-expressions-in-adobe-after-effects/678578570", "note": "8,289 طالب وتقييم 4.5 من 157. البلجن مدفوع بعد التجربة.", "practice": null, "platform": "Skillshare", "paid": true}, {"id": "l120", "num": null, "stage": 20, "creator": "Dan Ebberts", "meta": "موقع motionscript.com — إنجليزي — مجاني", "title": "مرجع Expressions متقدمة", "url": "https://motionscript.com/design-guide/ik.html", "note": "IK وInertia وPendulum بكود جاهز. موقع نصي قديم، كيّف الصياغة مع JavaScript الحالي.", "practice": null, "platform": "ويب", "paid": false}, {"id": "l121", "num": null, "stage": 20, "creator": "Desmond Du", "meta": "Domestika — مدفوع", "title": "Coding للموشن ديزاين", "url": "https://www.domestika.org/en/courses/3818-advanced-after-effects-coding-for-motion-design", "note": "9,086 طالب وتقييم 4.9. متقدم، بعد الأساسيات.", "practice": null, "platform": "Domestika", "paid": true}, {"id": "l122", "num": null, "stage": 20, "creator": "Chris Zachary", "meta": "إنجليزي — 9,800 مشترك", "title": "MOGRT وEssential Graphics", "url": "https://www.youtube.com/watch?v=Ku9LCNAV2pg", "note": "تعليق: قضيت ساعتين في فيديوهات الموضوع وإنت كسبت. قوالب تعدلها في Premiere من غير فتح AE.", "practice": null, "platform": "YouTube", "paid": false}, {"id": "l123", "num": null, "stage": 20, "creator": "Aldo Navarro", "meta": "إسباني — 2,960 مشترك", "title": "Dynamic Link الصح", "url": "https://www.youtube.com/watch?v=d0iOOtV78dU", "note": "ومتى تستخدم Render and Replace حتى لا ينهار المشروع.", "practice": null, "platform": "YouTube", "paid": false}, {"id": "l124", "num": null, "stage": 20, "creator": "School of Cinematics", "meta": "Instagram — هندي — 35 ألف متابع", "title": "Proxies لفوتيج 4K و6K", "url": "https://www.instagram.com/reel/DcdiKV-hEVo/", "note": "تعليق: من النهاردة همنتج كل فيديوهاتي كده.", "practice": null, "platform": "Instagram", "paid": false}, {"id": "l125", "num": null, "stage": 20, "creator": "Plainly", "meta": "إنجليزي — 7,120 مشترك", "title": "12 بلجن مجاني", "url": "https://www.youtube.com/watch?v=TtsAHy7KWkU", "note": "تعليق: كنت أعرف FX Console بس، شكرًا.", "practice": null, "platform": "YouTube", "paid": false}, {"id": "l126", "num": null, "stage": 20, "creator": "Leanne Rule", "meta": "Domestika — مدفوع", "title": "Blender كرتوني للمبتدئين", "url": "https://www.domestika.org/en/courses/4180-bring-humour-to-your-3d-animations-in-blender/reviews", "note": "1,258 طالب وتقييم 5.0 من 18 مراجعة. أوضح مدخل ريجينج بحسب طالب.", "practice": null, "platform": "Domestika", "paid": true}, {"id": "l127", "num": null, "stage": 20, "creator": "Sean Frangella", "meta": "إنجليزي — 42,900 مشترك", "title": "عناوين 3D بـCinema 4D Lite", "url": "https://www.youtube.com/watch?v=r3Whi16o4rk", "note": "تعليق: صعب ألاقي دروس ممتازة زيك.", "practice": null, "platform": "YouTube", "paid": false}, {"id": "l128", "num": null, "stage": 21, "creator": "Cate de Mi Corazón", "meta": "إسباني — 229 مشترك", "title": "التسلسل البصري من الصفر", "url": "https://www.youtube.com/watch?v=GqSeX20Kd78", "note": "تعليق: فاتتني المحاضرة دي ودلوقتي فهمت أحسن.", "practice": null, "platform": "YouTube", "paid": false}, {"id": "l129", "num": null, "stage": 21, "creator": "Orange Square", "meta": "عربي — 52,100 مشترك", "title": "قواعد التكوين الاحترافي — كورس كامل", "url": "https://www.youtube.com/watch?v=B4BmtW_lx2g", "note": "تعليق: أول مرة أشوف حد عربي بالقوة دي في الشرح، والكلام ده كان في كورس مدفوع.", "practice": null, "platform": "YouTube", "paid": false}, {"id": "l130", "num": null, "stage": 21, "creator": "FatGraphics", "meta": "عربي — 15,000 مشترك", "title": "نظرية الألوان", "url": "https://www.youtube.com/watch?v=Vk7apgX3PAs", "note": "تعليق: الشرح ممتاز وشامل. تحفظ: ناس طلبت شيل الموسيقى للتركيز.", "practice": null, "platform": "YouTube", "paid": false}, {"id": "l131", "num": null, "stage": 21, "creator": "Ahmed Abdelkader", "meta": "عربي — 15,200 مشترك", "title": "أسرار الخطوط واختيارها", "url": "https://www.youtube.com/watch?v=BzrNbV3k_y0", "note": "اختيار خط عربي وفهم شخصيته. نقد: مقاطعات وأمثلة بصرية قليلة.", "practice": null, "platform": "YouTube", "paid": false}, {"id": "l132", "num": null, "stage": 21, "creator": "Ichie Richie", "meta": "إندونيسي — 2,770 مشترك", "title": "مبادئ الأنيميشن الـ12 بأمثلة", "url": "https://www.youtube.com/watch?v=XHHVFD_OS40", "note": "تعليق: فهمت الشرح والأمثلة. سريع، وقّف وكرر كل مبدأ.", "practice": null, "platform": "YouTube", "paid": false}, {"id": "l133", "num": null, "stage": 21, "creator": "Animation Garage", "meta": "عربي — 4,710 مشترك", "title": "Squash and Stretch بالعربي", "url": "https://www.youtube.com/watch?v=AsOmhqcbT1c", "note": "تعليق: مفيش محتوى عربي بيشرح بالبساطة دي. تحفظ: السلسلة ما كملتش باقي المبادئ.", "practice": null, "platform": "YouTube", "paid": false}, {"id": "l134", "num": null, "stage": 21, "creator": "Joshua Craigie", "meta": "إنجليزي — 834 مشترك", "title": "10 مبادئ موشن ديزاين", "url": "https://www.youtube.com/watch?v=Cz-GcIITNrs", "note": "Timing وSpacing وEasing بمثال كرات. طالب جامعة قال هيساعده في الكورس.", "practice": null, "platform": "YouTube", "paid": false}, {"id": "l135", "num": null, "stage": 21, "creator": "Yimbo Escárrega", "meta": "Domestika — إسباني — مدفوع", "title": "مبادئ أنيميشن شخصيات في After Effects", "url": "https://www.domestika.org/es/courses/370-principios-de-animacion-de-personajes-con-after-effects", "note": "12,675 طالب وتقييم 4.9 من 408. قريب من شخصية الممرض.", "practice": null, "platform": "Domestika", "paid": true}, {"id": "l136", "num": null, "stage": 21, "creator": "Gemma Busquets", "meta": "Domestika — مدفوع", "title": "تايبوجرافي للشاشات", "url": "https://www.domestika.org/en/courses/556-typography-concepts-for-the-screen", "note": "2,629 طالب وتقييم 5.0 من 150. خط يقرأ على موبايل.", "practice": null, "platform": "Domestika", "paid": true}, {"id": "l137", "num": null, "stage": 22, "creator": "Behance", "meta": "تغذية بصرية — دراسات حالة", "title": "دراسات حالة موشن: إزاي المحترفين بيقدموا شغلهم", "url": "https://www.behance.net/gallery/240355749/Motion-Study-Liquid-Morph", "note": "ادرس إزاي المحترفين بيقدموا شغلهم، وافتح دراسات حالة فيها Breakdown زي Motion Study - Liquid Morph وShape & Mix.", "practice": "كل أسبوع اختار مشروع واحد وفكك 3 قرارات تصميم فيه.", "platform": "Behance", "paid": false, "links": [{"label": "Shape & Mix على Behance", "url": "https://www.behance.net/gallery/253137975/Shape-Mix"}]}, {"id": "l139", "num": null, "stage": 22, "creator": "TikTok", "meta": "دروس سريعة — إلهام وتقنيات", "title": "Handcrafted Motion Workshop — Mathias Lynge", "url": "https://www.tiktok.com/@mathias_lynge_/video/7695757425319660822", "note": "أنيميشن ملموس في After Effects، وحساب Refined Motion الألماني لتعليم AE. تحفظ: دليل التعليقات على TikTok أضعف، فاستخدمه للإلهام والتقنيات السريعة مش كمنهج.", "practice": null, "platform": "TikTok", "paid": false}, {"id": "l44", "num": null, "stage": 23, "creator": "Koncepto", "meta": "إسباني — Instagram — 42 ألف متابع", "title": "Motion Graphics في After Effects", "url": "https://www.instagram.com/reel/Db3GE9aFXSX/", "note": "تفكيك الصعب لخطوات بسيطة.", "practice": null, "platform": "Instagram", "paid": false}, {"id": "l45", "num": null, "stage": 23, "creator": "Cemre", "meta": "تركي — Instagram — 560 متابع", "title": "ترشيحات تعلم After Effects", "url": "https://www.instagram.com/reel/DaQMe3DI3hm/", "note": "تعليق «معلومات جميلة جدًا، شكرًا». تحفظ: ميكس صوت بعض دروسها محتاج تحسين.", "practice": null, "platform": "Instagram", "paid": false}, {"id": "l46", "num": null, "stage": 23, "creator": "Alex Pugach", "meta": "روسي — Instagram — 29 ألف متابع", "title": "سلسلة After Effects للمبتدئين", "url": "https://www.instagram.com/reel/DPLmwNcCCBD/", "note": "شكر متكرر على المحتوى المجاني وملفات المشروع.", "practice": null, "platform": "Instagram", "paid": false}, {"id": "l47", "num": null, "stage": 23, "creator": "Khaidar / Luma Motion", "meta": "إندونيسي — Instagram — 26 ألف متابع", "title": "إفكتات After Effects بلغة بسيطة", "url": "https://www.instagram.com/p/DKPJKa9SQFI/", "note": "تعليق «رائع وسهل الفهم».", "practice": null, "platform": "Instagram", "paid": false}, {"id": "l48", "num": null, "stage": 23, "creator": "VNM", "meta": "إندونيسي — Instagram — 19 ألف متابع", "title": "كروت دوّارة في After Effects", "url": "https://www.instagram.com/reel/DbnRQiKBdFB/", "note": "تعليق «ده الدرس اللي كنت مستنيه».", "practice": null, "platform": "Instagram", "paid": false}, {"id": "l49", "num": null, "stage": 23, "creator": "Sultan Vfx", "meta": "إنجليزي — Facebook — 1.8 ألف متابع", "title": "3D Text Rolling", "url": "https://www.facebook.com/reel/1559466105652903/", "note": ".", "practice": null, "platform": "Facebook", "paid": false}, {"id": "l50", "num": null, "stage": 23, "creator": "Idvels Motion", "meta": "إنجليزي — Facebook — 16 ألف متابع", "title": "إعلان منتج 2D في After Effects", "url": "https://www.facebook.com/reel/1362243209184395/", "note": ".", "practice": null, "platform": "Facebook", "paid": false}, {"id": "l51", "num": null, "stage": 23, "creator": "Wonderland / Dawid / Jaroslav Šetek", "meta": "تشيكي 9,420 مشترك", "title": "بناء الأنيميشن والكي فريمز", "url": "https://www.youtube.com/watch?v=jJMnusFPOn4", "note": "تعليق «مشروح كويس، شكرًا» و«يستحق ملايين المشتركين».", "practice": null, "platform": "YouTube", "paid": false}, {"id": "l52", "num": null, "stage": 23, "creator": "Motion Richy", "meta": "أوكراني — 3,030 مشترك", "title": "مونتاج وموشن للمبتدئين", "url": "https://www.youtube.com/watch?v=MnKkwqQ4kfg", "note": "تعليق «صفر حشو».", "practice": null, "platform": "YouTube", "paid": false}, {"id": "l53", "num": null, "stage": 23, "creator": "Anugeeth visuals", "meta": "مالايالام — 3,200 مشترك", "title": "تفكيك إيديت كامل", "url": "https://www.youtube.com/watch?v=alSOYKm7z1Q", "note": ".", "practice": null, "platform": "YouTube", "paid": false}, {"id": "l54", "num": null, "stage": 23, "creator": "Nithish Fx", "meta": "تيلوجو — 37,700 مشترك", "title": "كورس After Effects للمبتدئين", "url": "https://www.youtube.com/watch?v=Bxcegm9Sgfs", "note": "تعليق على الصبر والوضوح بـ121 لايك.", "practice": null, "platform": "YouTube", "paid": false}, {"id": "l55", "num": null, "stage": 23, "creator": "DN Graphics", "meta": "فيتنامي — 5,600 مشترك", "title": "After Effects مش صعب", "url": "https://www.youtube.com/watch?v=kaUePChHr5M", "note": ".", "practice": null, "platform": "YouTube", "paid": false}, {"id": "l56", "num": null, "stage": 23, "creator": "BaanMotion", "meta": "تايلاندي — 13,300 مشترك", "title": "Text Animation", "url": "https://www.youtube.com/watch?v=n63IJbc-unE", "note": "تعليق «شكرًا، مفيد جدًا».", "practice": null, "platform": "YouTube", "paid": false}, {"id": "l57", "num": null, "stage": 23, "creator": "Kang Motion", "meta": "إندونيسي — 222 مشترك", "title": "Logo Animation", "url": "https://www.youtube.com/watch?v=RuPYlmdbifY", "note": "مفيد لكن سريع على المبتدئين.", "practice": null, "platform": "YouTube", "paid": false}, {"id": "l58", "num": null, "stage": 24, "creator": "Kazunoko", "meta": "ياباني — 26,300 مشترك", "title": "7 تقنيات موشن جرافيك أساسية", "url": "https://www.youtube.com/watch?v=A7kF9iKVYm4", "note": "تعليق: أخد كورسه من 5 سنين وبقاله 3 سنين بيشتغل بالفيديو وبدأ يجيله شغل إعلانات تلفزيون.", "practice": null, "platform": "YouTube", "paid": false}, {"id": "l59", "num": null, "stage": 24, "creator": "TETERON", "meta": "ياباني — 32,100 مشترك", "title": "تحريك نصوص أنيق", "url": "https://www.youtube.com/watch?v=Vuh9Gjlo_Is", "note": "300,347 مشاهدة. تعليق: شرح ما بيختصرش أي إعداد، صديق للمبتدئين، ونفذت من غير ما أتوه.", "practice": null, "platform": "YouTube", "paid": false}, {"id": "l60", "num": null, "stage": 24, "creator": "SG EDIT", "meta": "ياباني — 20,100 مشترك", "title": "80 تأثير كابشن/تيلوب في Premiere", "url": "https://www.youtube.com/watch?v=6Gd-tfGvmK8", "note": "تعليق شكر بـ53 لايك. تحفظ: ملفات قديمة ومشاكل فك ضغط على Mac.", "practice": null, "platform": "YouTube", "paid": false}, {"id": "l61", "num": null, "stage": 24, "creator": "Premiere Note", "meta": "ياباني — 24,100 مشترك", "title": "تفكيك حركات نصوص برامج المنوعات", "url": "https://www.youtube.com/watch?v=PPFtmVzPyLI", "note": "تعليق: تفكيك ملف المشروع وشرحه علمني كتير.", "practice": null, "platform": "YouTube", "paid": false}, {"id": "l62", "num": null, "stage": 24, "creator": "mooograph", "meta": "ياباني — 53,000 مشترك", "title": "إنفوجرافيك أنيميشن", "url": "https://www.youtube.com/watch?v=cXxuWBQQ4vY", "note": "تعليق: عمل بورتفوليو من دروسه وجاله شغل فعلي.", "practice": null, "platform": "YouTube", "paid": false}, {"id": "l63", "num": null, "stage": 24, "creator": "Editor Monkey", "meta": "كوري — 12,400 مشترك", "title": "دليل AE 3D كامل 100 دقيقة", "url": "https://www.youtube.com/watch?v=xOyqREmqLMg", "note": "تعليق: من الأساسيات للمفاهيم كامل، هحفظه وأرجعله. التزام طويل، قسمه.", "practice": null, "platform": "YouTube", "paid": false}, {"id": "l64", "num": null, "stage": 24, "creator": "Designer DeokDi", "meta": "كوري — 50,700 مشترك", "title": "اتخرج من After Effects في فيديو واحد", "url": "https://www.youtube.com/watch?v=ft0sZkybgiI", "note": "موشن بوستر وكينيتيك تايبوجرافي.", "practice": null, "platform": "YouTube", "paid": false}, {"id": "l65", "num": null, "stage": 24, "creator": "Yingkkkk", "meta": "صيني — Douyin 15.7 ألف متابع", "title": "درس بارتيكلز وخطوط", "url": "https://www.douyin.com/video/7488182559659035940", "note": "تعليق صيني معناه: أخيرًا سلّم الوصفة السرية. بعض دروسه سريعة.", "practice": null, "platform": "Douyin", "paid": false}, {"id": "l66", "num": null, "stage": 24, "creator": "AE胡老师", "meta": "صيني — Bilibili — المتابعين غير مؤكدين", "title": "درس خطوط ستايلايزد", "url": "https://www.bilibili.com/video/BV1djtq6PEFP", "note": "151 درس AE منظمين في أرشيف بإذنه. الدليل هنا أضعف من تعليق شكر مباشر.", "practice": null, "platform": "Bilibili", "paid": false}, {"id": "l67", "num": null, "stage": 24, "creator": "OtatoB土豆", "meta": "صيني — Bilibili — المتابعين غير مؤكدين", "title": "حسابه على Bilibili", "url": "https://space.bilibili.com/692233", "note": "حسابه space.bilibili.com/692233 — نفس الإفكت في AE وPremiere وتختار برنامجك. مدح Zhihu: شرحه مفصل وعملي و«كنز»، لكن تحديثه بطيء.", "practice": null, "platform": "Bilibili", "paid": false}, {"id": "l140", "num": null, "stage": 25, "creator": "مشروع تخرج", "meta": "إثبات عملي — مش فرجة", "title": "ريل تعليمي 60 ثانية", "url": null, "note": "سكريبت بهوك، كابشن كلمة كلمة متزامن، شخصية بتتفاعل، ساوند خفيف، ملخص أخير.", "practice": null, "platform": "مشروع عملي", "paid": false, "project": true}, {"id": "l141", "num": null, "stage": 25, "creator": "مشروع تخرج", "meta": "إثبات عملي — مش فرجة", "title": "ريل وثائقي", "url": null, "note": "كولاج وخرائط وانتقالات 3D وعرض مقارنة قبل/بعد.", "practice": null, "platform": "مشروع عملي", "paid": false, "project": true}, {"id": "l142", "num": null, "stage": 25, "creator": "مشروع تخرج", "meta": "إثبات عملي — مش فرجة", "title": "ريل شخصية", "url": null, "note": "ريجينج كامل للشخصية مع Lip Sync بسيط وردود فعل.", "practice": null, "platform": "مشروع عملي", "paid": false, "project": true}, {"id": "l143", "num": null, "stage": 25, "creator": "مشروع تخرج", "meta": "إثبات عملي — مش فرجة", "title": "ريل عميل وهمي", "url": null, "note": "بريف، عقد، مراجعتين، تسليم بمواصفات كل منصة، وأرشفة منظمة.", "practice": null, "platform": "مشروع عملي", "paid": false, "project": true}, {"id": "l144", "num": null, "stage": 25, "creator": "مشروع تخرج", "meta": "إثبات عملي — مش فرجة", "title": "شوريل 30 ثانية + صفحة Behance فيها تفكيك 3 مشروعات", "url": null, "note": "", "practice": null, "platform": "مشروع عملي", "paid": false, "project": true}, {"id": "l68", "num": null, "stage": 26, "creator": "Holke 79", "meta": "Domestika", "title": "منحنيات حركة وGraph Editor في After Effects", "url": "https://www.domestika.org/en/courses/503-introduction-to-motion-design-and-animation-curves-in-after-effects", "note": "منحنيات حركة وGraph Editor، 12,834 طالب وتقييم 4.8.", "practice": null, "platform": "Domestika", "paid": true}, {"id": "l69", "num": null, "stage": 26, "creator": "Darwin Pacheco", "meta": "Domestika", "title": "موشن جرافيك لإنستغرام وقوالب Essential Graphics", "url": "https://www.domestika.org/en/courses/1468-motion-graphics-for-instagram", "note": "موشن جرافيك لإنستغرام وقوالب Essential Graphics، 5,098 طالب وتقييم 4.7.", "practice": null, "platform": "Domestika", "paid": true}, {"id": "l70", "num": null, "stage": 26, "creator": "Aimar Molero", "meta": "Domestika", "title": "ساوند ديزاين للفيديو والأنيميشن", "url": "https://www.domestika.org/en/courses/96-sound-design-and-post-production-for-video-and-animation/pg_1", "note": "ساوند ديزاين للفيديو والأنيميشن، 6,394 طالب وتقييم 4.9، لكنه بيستخدم Logic Pro.", "practice": null, "platform": "Domestika", "paid": true}, {"id": "l71", "num": null, "stage": 26, "creator": "Valeri Visuals", "meta": "Skillshare", "title": "تحريك نصوص من المبتدئ للمتقدم", "url": "https://www.skillshare.com/en/classes/text-animation-in-adobe-after-effects-from-beginner-to-advanced/1277636167?via=browse", "note": "تحريك نصوص من المبتدئ للمتقدم، 1,414 طالب وتقييم 4.9 من 17 مراجعة.", "practice": null, "platform": "Skillshare", "paid": true}, {"id": "l72", "num": null, "stage": 26, "creator": "Vlad Sateev", "meta": "Udemy", "title": "مونتاج قصير Premiere وAE", "url": "https://www.udemy.com/course/short-form-video-editing-course", "note": "مونتاج قصير Premiere وAE، تقييم 4.6 من 223 مراجعة.", "practice": null, "platform": "Udemy", "paid": true}, {"id": "l73", "num": null, "stage": 26, "creator": "Bricks Dept", "meta": "Discord مجاني", "title": "مجتمع فيدباك وموارد وملفات مشروع", "url": "https://discord.com/servers/bricks-dept-1302514728341344347", "note": "فيدباك وموارد وملفات مشروع.", "practice": null, "platform": "Discord", "paid": true}];
+const DAILY_POOL = [{"title": "قصّ على النبضة", "desc": "خد مقطع ٣٠ ثانية وقصّ كل كت على نبضة الموسيقى بالظبط، من غير أي إفكت تاني.", "mins": 20, "tag": "إيقاع"}, {"title": "من غير زوم", "desc": "اعمل نسخة من ريل قديم وشيل كل الزومات. لو المعلومة وصلت، الزوم كان زحمة.", "mins": 25, "tag": "إيقاع"}, {"title": "كلمة كلمة", "desc": "اكتب جملة واحدة على الشاشة كلمة كلمة متزامنة مع الصوت، والكلمة الحالية مظللة بالأصفر.", "mins": 20, "tag": "نص وكابشن"}, {"title": "٣ هوكات", "desc": "اكتب ٣ بدايات مختلفة لنفس الريل: سؤال، رقم صادم، وغلطة شائعة. صوّرهم بصوتك واسمع أنهي يشد.", "mins": 15, "tag": "سكريبت"}, {"title": "صوت تحت الصوت", "desc": "ضيف ٣ مؤثرات صوتية خفيفة تحت صوتك في لحظات ظهور العناصر بس، ووطّيها لحد ما تبقى إحساس مش صوت.", "mins": 20, "tag": "صوت"}, {"title": "ارسمها بإيدك", "desc": "ارسم أيقونة أو سهم ستايل نوت بوك بإيدك على ورقة، صوّرها، وحرّكها في الريل كأنها بتترسم.", "mins": 30, "tag": "عرض معلومة"}, {"title": "ثانية صمت", "desc": "حط وقفة صمت كاملة ثانية واحدة قبل أهم معلومة في الريل، وشوف إزاي بتشد الانتباه.", "mins": 15, "tag": "إيقاع"}, {"title": "نفس المشهد، إحساسين", "desc": "عدّل نفس ١٥ ثانية مرتين: مرة سريعة ومرة هادية، من غير ما تغيّر الكلام.", "mins": 30, "tag": "إيقاع"}, {"title": "بريست جديد", "desc": "اعمل ستايل نص عربي جديد واحفظه Preset باسم واضح هتفتكره بعد شهر.", "mins": 20, "tag": "نص وكابشن"}, {"title": "شيل ٣٠٪", "desc": "خد ريل خلصته وشيل ٣٠٪ من الإفكتات والزومات والعناصر. قارن النسختين جنب بعض.", "mins": 25, "tag": "تلميع"}, {"title": "شخصية بتتفاعل", "desc": "حرّك شخصيتك ٣ حركات مختلفة في مشهد واحد: بتشاور، بتتفاجئ، وبتأكد على المعلومة.", "mins": 30, "tag": "حركة"}, {"title": "معلومة في رسمة", "desc": "خد معلومة صعبة واشرحها برسمة واحدة كبيرة مالية الكادر، من غير ما تكتب شرح طويل.", "mins": 30, "tag": "عرض معلومة"}, {"title": "كابشن يتشاف من بعيد", "desc": "راجع كابشن ريل قديم على موبايلك من مسافة دراع: اللي ما يقراش، كبّره أو بسّطه.", "mins": 15, "tag": "نص وكابشن"}, {"title": "أول ٣ ثواني", "desc": "شوف أول ٣ ثواني من ٥ ريلز ناجحة واكتب إيه اللي حصل فيهم بالثانية: صورة؟ سؤال؟ حركة؟", "mins": 20, "tag": "سكريبت"}];
+const WEEKLY_POOL = [{"title": "ريل كامل من الصفر", "desc": "سكريبت + تسجيل + مونتاج + صوت + كابشن لريل واحد كامل، وطبّق فيه مهارة واحدة جديدة بس من آخر درس خلصته.", "mins": 180, "tag": "مشروع"}, {"title": "قلّد محترف", "desc": "اختار ريل عاجبك واعيد بناءه فريم بفريم بنفس التوقيتات، وبعدين اعمل نسختك بموضوعك.", "mins": 150, "tag": "تقليد واعي"}, {"title": "أسبوع الصوت", "desc": "ركّز على الصوت بس في ريل الأسبوع: ميكس، مؤثرات خفيفة، وموسيقى ما تزحمش صوتك.", "mins": 120, "tag": "صوت"}, {"title": "قالبك الخاص", "desc": "ابنِ قالب ريل قابل لإعادة الاستخدام: بداية، ستايل نص، انتقالين ثابتين، ونهاية. احفظه كمشروع قالب.", "mins": 150, "tag": "ورك فلو"}, {"title": "من غير كلام", "desc": "اعمل فيديو ٢٠ ثانية بيوصل معلومة واحدة بالصورة والحركة بس، من غير تعليق صوتي.", "mins": 120, "tag": "عرض معلومة"}, {"title": "راجع وطوّر", "desc": "خد أقدم ريل عملته واعيد مونتاجه بمستواك الحالي، وقارن قبل/بعد واحفظ المقارنة.", "mins": 150, "tag": "تطور"}, {"title": "سرعة تنفيذ", "desc": "ريل كامل في جلسة واحدة مؤقتة بساعتين: من السكريبت للتصدير، من غير ما تقف عند التفاصيل الصغيرة.", "mins": 120, "tag": "ورك فلو"}, {"title": "عين المصمم", "desc": "اجمع ١٠ لقطات من Behance أو Vimeo عاجبينك، واكتب تحت كل واحدة: إيه اللي شادد عينك فيها بالظبط.", "mins": 90, "tag": "تغذية بصرية"}];
+const CHALLENGES = [{"id": "c-jcut", "title": "J-Cut وL-Cut", "desc": "اعمل انتقالين: صوت المشهد الجاي يبدأ قبل الصورة، وصوت المشهد يكمّل بعد ما الصورة تتغير.", "xp": 60, "mins": 30, "tag": "إيقاع"}, {"id": "c-mask", "title": "ماسك بيكشف", "desc": "اكشف عنصر أو نص بماسك بيتحرك مع إيد أو جسم في الكادر.", "xp": 70, "mins": 40, "tag": "تقني"}, {"id": "c-track", "title": "تتبع نقطة", "desc": "ثبّت نص أو سهم على نقطة بتتحرك في الفيديو بالتتبع، من غير ما يهتز.", "xp": 80, "mins": 45, "tag": "تقني"}, {"id": "c-keyframe", "title": "حركة ناعمة بجد", "desc": "اعمل حركة عنصر بـ Easy Ease وGraph Editor لحد ما تبقى ناعمة زي شغل المحترفين.", "xp": 60, "mins": 30, "tag": "حركة"}, {"id": "c-overshoot", "title": "أوفرشوت محسوب", "desc": "ضيف Overshoot خفيف لظهور عنصر واحد مهم، وخليه يبان مقصود مش لعب عيال.", "xp": 50, "mins": 25, "tag": "حركة"}, {"id": "c-sfx-only", "title": "مشهد بالمؤثرات بس", "desc": "ابنِ إحساس مشهد كامل بالمؤثرات الصوتية بس من غير موسيقى.", "xp": 70, "mins": 40, "tag": "صوت"}, {"id": "c-ducking", "title": "ميكس نضيف", "desc": "ظبّط مستويات الصوت: صوتك واضح، الموسيقى تحته، والمؤثرات ما تخضّش. اسمع بسماعة ومن غير سماعة.", "xp": 60, "mins": 35, "tag": "صوت"}, {"id": "c-hook3", "title": "هوك في ٣ ثواني", "desc": "اعمل بداية ريل توقف السكرول: سؤال أو رقم أو صورة غريبة في أول ٣ ثواني.", "xp": 60, "mins": 30, "tag": "سكريبت"}, {"id": "c-story", "title": "قصة في ٣٠ ثانية", "desc": "اكتب سكريبت ببداية وتصعيد ونهاية مفاجئة، في ٣٠ ثانية بس.", "xp": 80, "mins": 45, "tag": "سكريبت"}, {"id": "c-color", "title": "لوك لوني ثابت", "desc": "اعمل تصحيح لون + لوك واحد واحفظه، وطبّقه على ٣ مقاطع مختلفة وطلّعهم شبه بعض.", "xp": 70, "mins": 40, "tag": "تلميع"}, {"id": "c-typography", "title": "تايبوجرافي بيتحرك", "desc": "حرّك كلمة بحيث حركتها تشرح معناها: بتكبر، بتقع، بتتمدد… حسب المعنى.", "xp": 70, "mins": 40, "tag": "نص وكابشن"}, {"id": "c-collage", "title": "كولاج ورقي", "desc": "اعمل مشهد كولاج: قصاصات وصور وخلفية ورق، بستايل النوت بوك بتاعك.", "xp": 80, "mins": 60, "tag": "عرض معلومة"}, {"id": "c-diagram", "title": "دياجرام بيتبني", "desc": "ابنِ رسم توضيحي خطوة خطوة مع الصوت، كل جزء يظهر لما تتكلم عنه.", "xp": 80, "mins": 50, "tag": "عرض معلومة"}, {"id": "c-camera", "title": "كاميرا وهمية", "desc": "حرّك كاميرا افتراضية في مشهد ثابت لحد ما يبان كأنه متصور بكاميرا حقيقية.", "xp": 90, "mins": 60, "tag": "تقني"}, {"id": "c-roto", "title": "روتوسكوب صغير", "desc": "اعزل شخص أو عنصر من خلفيته في مقطع قصير وحطه على خلفية جديدة.", "xp": 100, "mins": 75, "tag": "تقني"}, {"id": "c-export", "title": "تصدير لكل منصة", "desc": "صدّر نفس الريل بإعدادات مظبوطة لإنستغرام وتيك توك ويوتيوب شورتس، وسمّي الملفات بنظام.", "xp": 50, "mins": 30, "tag": "احتراف"}, {"id": "c-archive", "title": "أرشيف منظم", "desc": "نظّم فولدرات مشروعك: خام، صوت، عناصر، تصدير نهائي. بحيث تلاقي أي حاجة بعد سنة.", "xp": 50, "mins": 30, "tag": "احتراف"}, {"id": "c-showreel", "title": "شوريل ٣٠ ثانية", "desc": "جمّع أحسن لقطاتك في شوريل ٣٠ ثانية بإيقاع سريع يبيع شغلك.", "xp": 120, "mins": 120, "tag": "احتراف"}, {"id": "c-retention", "title": "اقرأ منحنى الاحتفاظ", "desc": "افتح تحليلات آخر ريل، حدد أكبر هبوط في الاحتفاظ وسببه، واكتب علاج واحد هتطبقه في الريل الجاي.", "xp": 70, "mins": 30, "tag": "تسويق وتحليلات"}, {"id": "c-brand", "title": "هوية في صفحة واحدة", "desc": "اجمع ألوانك وخطوطك ومدد حركتك وستايل الكابشن في صفحة هوية واحدة ترجعلها في كل ريل.", "xp": 80, "mins": 45, "tag": "هوية بصرية"}, {"id": "c-kuleshov", "title": "تأثير كوليشوف بإيدك", "desc": "نفس لقطة الوش حط بعدها 3 لقطات مختلفة واعرضهم على حد: المعنى اتغير إزاي كل مرة؟", "xp": 60, "mins": 30, "tag": "لغة سينمائية"}, {"id": "c-scopes", "title": "اقرأ الـScopes قبل التلوين", "desc": "افتح Waveform وVectorscope لمقطع عندك، ظبّط الأبيض والأسود ولون البشرة بالأرقام مش بالعين بس.", "xp": 70, "mins": 35, "tag": "ألوان"}, {"id": "c-qc", "title": "QC قبل التسليم", "desc": "قبل تصدير ريلك الجاي امشِ على تشيك ليست: صوت، كابشن، أطراف آمنة، مواصفات المنصة، واسم ملف منظم.", "xp": 60, "mins": 30, "tag": "احتراف"}, {"id": "c-lighting", "title": "إضاءة وش واحدة", "desc": "صوّر نفس الجملة 3 مرات: إضاءة وش، إضاءة جنب، وجنب شباك. اختار لوكك الثابت.", "xp": 60, "mins": 40, "tag": "تصوير وإضاءة"}];
+const LEVELS = [{"title": "لسه بيقص أول قصّة", "xp": 0}, {"title": "صاحب المقص", "xp": 150}, {"title": "بيظبط الإيقاع", "xp": 400}, {"title": "صانع ريلز", "xp": 800}, {"title": "عينه بقت بتشوف", "xp": 1400}, {"title": "مونتير يعتمد عليه", "xp": 2200}, {"title": "بيحكي بالصورة", "xp": 3200}, {"title": "محترف بجد", "xp": 4500}, {"title": "أستاذ التايملاين", "xp": 6200}, {"title": "أسطورة المونتاج", "xp": 8500}, {"title": "مرجع في المونتاج", "xp": 11000}, {"title": "مدرسة لوحده", "xp": 14000}];
+const MASTERY = [{"out": ["تميّز بين الإيقاع وسرعة القص", "تقرر إمتى الحركة بتخدم المعلومة وإمتى بتزحمها", "قواعد شغل شخصية تلتزم بيها قبل التنفيذ"], "boss": "عدّل نفس المقطع 30 ثانية بنسختين: واحدة سريعة وواحدة هادية، من غير ما تغيّر الكلام، واكتب أنهي نسخة وصلت المعلومة أحسن وليه.", "criteria": ["أقدر أشرح سبب كل زوم أو إفكت في الريل", "أقدر أحدد لحظة الملل في أي مقطع وأصلحها", "أقدر أقص على المعنى مش على العادة", "أقدر ألتزم بقواعدي الخمسة من أول قصّة لآخر تصدير"], "quiz": [["الإيقاع يعني قص سريع؟", "لأ، الإيقاع هو توقيت القصات على المعنى والإحساس، وممكن يكون هادي ومشدود في نفس الوقت."], ["إمتى الزوم بيقتل الثقة؟", "لما يبقى حركة لمجرد الحركة، المشاهد بيحس إنك مش واثق إن المحتوى نفسه يشدّه."], ["أول قرار قبل فتح Premiere؟", "تحديد قواعد الريل وهدفه: إيه المعلومة وإيه الإحساس المطلوب."]], "portfolio": "مقارنة قبل/بعد لنفس المقطع بإيقاعين مختلفين مع تعليق صوتي أو مكتوب على قراراتك."}, {"out": ["ورك فلو ريل كامل في Premiere من الاستيراد للتصدير", "ستايلات نص عربي محفوظة Presets", "اختصارات قص سريعة توفر وقتك كل يوم"], "boss": "نفّذ ريل كامل 45 ثانية في Premiere بس، من غير After Effects: قص، نص عربي، كابشن، صوت، وتصدير بمواصفات المنصة.", "criteria": ["أقدر أبني ريل كامل في Premiere من غير ما أتوه بين التراكات", "أقدر أعمل ستايل نص عربي واحفظه وأعيد استخدامه", "أقدر أقص وأحذف الصمت بالاختصارات بسرعة", "أقدر أصدّر نسخة منصة ونسخة واتساب بإعدادات صح"], "quiz": [["ليه Presets النص مهمة؟", "بتثبّت هويتك البصرية وبتختصر وقت كل ريل بدل إعادة بناء الستايل."], ["أول خطوة في ورك فلو الريل؟", "تنظيم الخام واختيار الجمل قبل أي إفكتات."], ["Ripple Delete بيعمل إيه؟", "بيحذف المقطع ويقفل الفراغ مكانه فالتايملاين ما يسيبش فجوات."]], "portfolio": "ريل كامل منفذ في Premiere بس + ملف Presets النص العربي بتاعك."}, {"out": ["حركة ناعمة بـEasy Ease وGraph Editor", "بناء أنيميشن بنولز وطبقات منظمة", "تصدير وريندر صح من After Effects"], "boss": "اعمل أنيميشن 10 ثواني لعنصر تعليمي واحد: دخول وخروج وحركة وسط، كله بـGraph Editor من غير أي حركة Linear.", "criteria": ["أقدر أحرّك أي عنصر بنعومة مقصودة من الـGraph Editor", "أقدر أنظم الكومبوزيشن بنولز وأسماء واضحة", "أقدر أشرح الفرق بين Linear وEasy Ease بالإحساس", "أقدر أصدّر من AE بجودة وحجم مناسبين للمنصة"], "quiz": [["Easy Ease بيعمل إيه في الحركة؟", "بيخلي البداية والنهاية أهدى فالحركة تبان طبيعية مش ميكانيكية."], ["النول وظيفته إيه؟", "يتحكم في مجموعة عناصر مرة واحدة من غير ما يظهر في الناتج."], ["ليه تسمية الطبقات مهمة؟", "عشان ترجع للمشروع بعد شهر وتفهمه، ولما تشتغل مع عميل أو فريق."]], "portfolio": "أنيميشن 10 ثواني ناعم + لقطة من الـGraph Editor بتاعك في دراسة حالة قصيرة."}, {"out": ["تحريك نص عربي من غير ما الحروف تتكسر", "كابشن كلمة كلمة متزامن مع الصوت", "كتابة يدوية متحركة بستايل النوت بوك"], "boss": "اعمل ريل مصطلحات: 5 مصطلحات عربي/إنجليزي، كل مصطلح يظهر كلمة كلمة متزامن مع النطق، وكلمة مفتاحية مكتوبة بخط اليد ومتحركة.", "criteria": ["أقدر أحرّك نص عربي بثلاث طرق من غير تكسير حروف", "أقدر أزامن الكابشن كلمة كلمة مع الصوت بالظبط", "أقدر أكتب كلمة بخط اليد وأحرّكها مع نطقها", "أقدر أثبّت نص على عنصر بيتحرك في الكادر"], "quiz": [["ليه النص العربي بيتكسر في AE أحيانًا؟", "لأن اتجاه الكتابة وربط الحروف محتاج إعدادات وطريقة تحريك مناسبة للعربي."], ["الكلمة الحالية في الكابشن بتتظلل ليه؟", "عشان عين المشاهد تمشي مع الصوت وما تتوهش."], ["الكتابة اليدوية بتتعمل بإيه؟", "بمسار Pen Tool يترسم ويتكشف تدريجيًا مع النطق."]], "portfolio": "ريل مصطلحات كامل بكابشن متزامن وكتابة يدوية، وهو قلب ستايل سلسلتك."}, {"out": ["عرض معلومة بمقارنة بصرية قبل/بعد", "مشهد حي من صورة ثابتة بعمق وحركة", "كولاج ووسائط مختلطة لشرح فكرة واحدة"], "boss": "خد معلومة صعبة واحدة واعرضها في 30 ثانية بثلاث وسائل: صورة ثابتة بقت مشهد، مقارنة قبل/بعد، ومشهد كولاج من 5 عناصر بس.", "criteria": ["أقدر أحوّل صورة ثابتة لمشهد 5 ثواني بعمق", "أقدر أعرض معلومة بمقارنة بصرية من غير شرح طويل", "أقدر أبني كولاج مفهوم بخمسة عناصر أو أقل", "أقدر أنتقل بين فكرتين بانتقال يشرح العلاقة بينهم"], "quiz": [["قوة المقارنة قبل/بعد إيه؟", "المشاهد بيفهم الفرق بعينه قبل ما يسمع الشرح."], ["الكولاج بيتلخبط إمتى؟", "لما العناصر تكتر من غير تسلسل بصري واضح."], ["الصورة الثابتة بتبقى مشهد إزاي؟", "بفصل الطبقات وحركة كاميرا أو عناصر بعمق مختلف."]], "portfolio": "ريل عرض معلومة بثلاث وسائل بصرية مختلفة لمعلومة واحدة."}, {"out": ["انتقالات ماسك وزوم محسوبة", "حركة كاميرا افتراضية ناعمة", "Expressions بسيطة توفر تكرار يدوي"], "boss": "اعمل مشهد 20 ثانية فيه: زوم ماسك عند لحظة التأكيد، حركة كاميرا بطيئة على خريطة أو ملخص، وعنصر بيتحرك بـExpression.", "criteria": ["أقدر أعمل انتقال ماسك نضيف من غير حواف باينة", "أقدر أحرّك كاميرا افتراضية من غير اهتزاز مزعج", "أقدر أستخدم loopOut وwiggle خفيف بتحكم", "أقدر أقرر إمتى الانتقال يخدم المعنى وإمتى يبقى استعراض"], "quiz": [["الزوم ماسك بيشتغل أحسن إمتى؟", "عند لحظة تأكيد أو كشف، مش في كل قصّة."], ["wiggle من غير تحكم مشكلته إيه؟", "حركة عشوائية تهز العنصر وتشتت بدل ما تحييه."], ["حركة الكاميرا البطيئة فايدتها؟", "بتدي إحساس عمق وبتوجه العين من غير قص."]], "portfolio": "مشهد واحد فيه ماسك وكاميرا وExpression، مع شرح قراراتك في سطرين."}, {"out": ["طبقات صوت تحت الصوت من غير ما تغطيه", "اختيار مؤثرات لحظات الظهور والتأكيد بس", "تسمية تراكات الصوت بوظيفة كل تراك"], "boss": "خد ريل من غير أي مؤثرات وابنِ ساوند ديزاين كامل: Atmosphere وWhoosh وRiser و3 لحظات تأكيد، وكل صوت تحت صوتك بوضوح.", "criteria": ["أقدر أوازن المؤثرات تحت الصوت من غير ما تزحمه", "أقدر أختار صوت لكل لحظة ظهور أو تأكيد بس", "أقدر أسمي كل تراك صوت بوظيفته", "أقدر أسمع الفرق بين نسخة بمؤثرات ونسخة من غيرها وأحكم"], "quiz": [["المؤثر الصوتي الناجح بيتحس ولا بيتلاحظ؟", "بيتحس كإحساس، ولو لفت الانتباه لنفسه يبقى عالي زيادة."], ["Riser وظيفته إيه؟", "يبني توقع قبل لحظة مهمة أو كشف."], ["ليه تسمية التراكات؟", "عشان الميكس يبقى قرارات واضحة مش خبط عشوائي."]], "portfolio": "نفس الريل بنسختين: من غير مؤثرات وبساوند ديزاين كامل، للمقارنة."}, {"out": ["بناء ريل كامل من الصفر لحد التصدير", "توزيع العناصر البصرية على فواصل الكلام", "خطة ريل مكتوبة قبل التنفيذ"], "boss": "ريل كامل 60 ثانية من الصفر: خطة مكتوبة، سكريبت، تنفيذ، صوت وكابشن وتصدير، بمهارة واحدة جديدة بس من اللي اتعلمته.", "criteria": ["أقدر أخطط الريل على ورق قبل ما أفتح البرنامج", "أقدر أوزع العناصر البصرية على فواصل الكلام", "أقدر أكمل ريل كامل من غير ما أقف عند كل تفصيلة", "أقدر أعيد بناء ريل محترف وأفهم ترتيب خطواته"], "quiz": [["ليه مهارة جديدة واحدة بس في كل ريل؟", "عشان تتعلمها بعمق وما تزحمش الريل بكل اللي تعرفه مرة واحدة."], ["العنصر البصري يظهر إمتى؟", "مع الكلمة اللي بيشرحها، لا قبلها بكتير ولا بعدها."], ["خطة الريل بتوفر إيه؟", "قرارات كتير أثناء التنفيذ، فالوقت يروح للجودة مش للحيرة."]], "portfolio": "ريل كامل من الصفر + خطة الريل المكتوبة اللي نفذت منها."}, {"out": ["تصحيح ألوان وجه وكادر داخلي من غير مبالغة", "أنيميشن UI لكروت معلومة", "حركات نضيفة بستايل Apple"], "boss": "خد ريل قديم ولمّعه: تصحيح لون، كارت معلومة بيتحرك كواجهة تطبيق، وحركة دائرية نضيفة لعنصر رئيسي، وقارن قبل/بعد.", "criteria": ["أقدر أصحح ألوان بشرة وكادر من غير ما أبالغ", "أقدر أحرّك كارت معلومة كأنه UI حقيقي", "أقدر أعمل حركة واحدة نضيفة بدل خمس حركات مزحومة", "أقدر أحكم على التلميع بمقارنة قبل/بعد بصدق"], "quiz": [["تصحيح اللون قبل اللوك ولا بعده؟", "التصحيح الأول لتوازن الصورة، وبعدين اللوك كأسلوب."], ["ستايل Apple سرّه إيه؟", "حركة واحدة واضحة ومساحة فاضية ونعومة محسوبة."], ["كارت الـUI بيشد العين ليه؟", "لأنه مألوف من التطبيقات فالمشاهد بيفهمه بسرعة."]], "portfolio": "نسخة ملمعة من ريل قديم مع مقارنة قبل/بعد جنب بعض."}, {"out": ["هوك يوقف السكرول في أول 3 ثواني", "Micro-hooks تحافظ على الاحتفاظ جوه الريل", "سكريبت بهيكل واضح: هوك ونقاط وخاتمة"], "boss": "اكتب ونفّذ ريل 45 ثانية: هوك قوي، Micro-hook كل 7 ثواني تقريبًا، وخاتمة بملخص، وبعدين حلل أول 3 ثواني منه كأنك مشاهد.", "criteria": ["أقدر أكتب 3 هوكات مختلفة لنفس الموضوع وأختار", "أقدر أوزع Micro-hooks على السكريبت من غير حشو", "أقدر أكتب سكريبت ريل بهيكل واضح في جلسة واحدة", "أقدر أحلل أول 3 ثواني من أي ريل ناجح وأسمي نمط الهوك"], "quiz": [["الهوك بيبيع إيه؟", "وعد واضح إن اللي جاي يستاهل وقت المشاهد."], ["Micro-hook وظيفته إيه؟", "يجدد الفضول جوه الفيديو قبل ما الاحتفاظ يقع."], ["أخطر لحظة في الريل إمتى؟", "بعد ما المشاهد ياخد أول معلومة ويحس إنه فهم ويمشي."]], "portfolio": "سكريبت ريل مكتوب بهوكاته + الريل المنفذ منه."}, {"out": ["ميكس صوت وموسيقى ومؤثرات على تراكات مسماة", "تعليق صوتي نضيف بـEQ وCompression وLimiter", "مستوى Loudness مظبوط قبل النشر وتراخيص مفهومة"], "boss": "اعمل ميكس كامل لريل: صوت واضح فوق الموسيقى بـDucking، معالجة تعليق صوتي، وضبط Loudness، واسمعه بسماعة ومن غير سماعة.", "criteria": ["أقدر أخلي الصوت واضح فوق الموسيقى من غير ما أطفيها", "أقدر أعالج تعليق صوتي بـEQ وCompression وDe-Esser", "أقدر أضبط Loudness قبل النشر بدل ما المنصة تضغطه", "أقدر أتحقق من ترخيص أي تراك قبل شغل عميل"], "quiz": [["Ducking يعني إيه؟", "توطية الموسيقى تلقائيًا أو يدويًا تحت الكلام."], ["LUFS بيقيس إيه؟", "علو الصوت المدرك، عشان مستوى النشر يبقى ثابت ومريح."], ["Royalty-free معناها مجاني؟", "لأ، معناها ترخيص بشروط، ولازم تقرأ الشروط قبل الاستخدام التجاري."]], "portfolio": "ريل بميكس احترافي + لقطة تراكات الصوت المسماة في مشروعك."}, {"out": ["شوريل يبيع شغلك في 30 ثانية", "تسعير مبني على حساب مش إحساس", "عقد ومراجعات وتسليم وأرشفة بنظام"], "boss": "جهّز نفسك لعميل حقيقي: شوريل 30 ثانية، صفحة أسعار بحساب واضح، نموذج عقد بمراجعتين و50% مقدمًا، وهيكل أرشفة مشروع.", "criteria": ["أقدر أعمل شوريل يبدأ بأقوى لقطة ويناسب نوع شغل واحد", "أقدر أسعّر شغلي بحساب وقت وتكلفة وهامش", "أقدر أحدد مراجعات ودفعات في عقد قبل الشغل", "أقدر أسلّم بمواصفات كل منصة وأرشف المشروع بنظام"], "quiz": [["الشوريل يبدأ بإيه؟", "بأقوى لقطة عندك، لأن أول ثواني هي الحكم."], ["ليه 50% مقدمًا؟", "التزام متبادل وحماية لوقتك قبل ما تبدأ شغل حقيقي."], ["المراجعات اللا نهائية مشكلتها إيه؟", "بتاكل وقتك وربحك، فتتحدد في العقد والزيادة بفلوس."]], "portfolio": "شوريل 30 ثانية + صفحة أسعار ونموذج عقد جاهزين للإرسال."}, {"out": ["تسلسل بصري وتكوين يوجه العين", "باليتة ألوان ثابتة لهويتك", "تايبوجرافي مقروء على موبايل وحركة بمعنى"], "boss": "صمم هوية ريل كاملة في كادر واحد: خطين بس، باليتة 4 ألوان، تسلسل بصري واضح، وحركة عنصر واحدة بمعنى، وطبّقها على ريل فعلي.", "criteria": ["أقدر أختار خطين وأحدد وزن كل استخدام", "أقدر أبني باليتة ثابتة وألتزم بيها", "أقدر أرتب الكادر بتسلسل بصري يوجه العين", "أقدر أحرّك عنصر بحركة تشرح معناه"], "quiz": [["التسلسل البصري يعني إيه؟", "ترتيب العناصر بحيث العين تشوف الأهم الأول."], ["ليه خطين بس؟", "الاتساق بيبني هوية، وكترة الخطوط بتزحم الكادر."], ["الحركة بمعنى مثالها إيه؟", "كلمة تكبر أو تقع أو تتمدد حسب معناها."]], "portfolio": "صفحة هوية بصرية + ريل مطبق عليها بالكامل."}, {"out": ["تتبع وروتو وماسك نضيف لعناصر متحركة", "ريجينج شخصية بـDUIK أو Limber", "كومبوزيتنج وKeying بجودة محترفة"], "boss": "مشهد تقني كامل: اعزل شخص أو عنصر بالروتو، ثبّت عليه نص بالتتبع، وحرّك شخصيتك بريجينج وردود فعل، في مقطع 20 ثانية.", "criteria": ["أقدر أعزل عنصر متحرك بالروتو من غير حواف مهتزة", "أقدر أتتبع نقطة أو سطح وأثبّت عليه عنصر", "أقدر أعمل ريجينج شخصية بحركة ثانوية طبيعية", "أقدر أعمل Keying نضيف وأطابق لون العنصر مع المشهد"], "quiz": [["Roto Brush بيغلط إمتى؟", "لما الخلفية شبه العنصر في اللون أو الحركة سريعة ومهتزة."], ["الريجينج بيوفر إيه؟", "تحريك الشخصية بمفاصل جاهزة بدل تحريك كل جزء يدويًا كل مرة."], ["مطابقة اللون في الكومبوزيتنج ليه؟", "عشان العنصر يبان جزء من المشهد مش ملزوق عليه."]], "portfolio": "مقطع تقني فيه روتو وتتبع وشخصية مريججة، مع تفكيك طبقاته."}, {"out": ["قراءة منحنى الاحتفاظ وتحويله لقرارات مونتاج", "فهم جمهورك وشخصية عميلك بالأرقام", "سكريبتات إعلانية وUGC تبيع من غير ما تزعج"], "boss": "حلل آخر 3 ريلز عندك: منحنى احتفاظ كل واحد، أكبر هبوط وسببه، وبعدين نفّذ ريل جديد بيعالج أكبر سبب هبوط عندك وقارن النتيجة.", "criteria": ["أقدر أقرأ منحنى الاحتفاظ وأحدد ثانية الهبوط وسببها", "أقدر أحدد جمهوري وشخصية عميلي بجمل واضحة", "أقدر أكتب سكريبت إعلاني بهوك وCTA واحد", "أقدر أراعي اللي بيتفرج من غير صوت في الكابشن والوصول"], "quiz": [["منحنى الاحتفاظ بيقولك إيه؟", "المشاهدين بيخرجوا إمتى بالثانية، فتعرف أنهي جزء مش شغال."], ["شخصية العميل بتفيد في إيه؟", "تخلي الهوك والسكريبت موجهين لشخص حقيقي مش للكل."], ["CTA واحد ولا كتير؟", "واحد واضح، لأن كترة الطلبات بتشتت القرار."]], "portfolio": "تقرير تحليل 3 ريلز + ريل جديد مبني على نتائج التحليل."}, {"out": ["هوية بصرية ونظام حركة ثابتين لشغلك", "شخصية ثابتة الشكل والتعبير من حلقة لحلقة", "أسلوب فني يتعرف من أول كادر"], "boss": "ابنِ هوية كاملة: صفحة براند، Model Sheet لشخصيتك بتعبيراتها، نظام حركة بمدد ومنحنيات ثابتة، وطبّقهم على ريلين مختلفين.", "criteria": ["أقدر أشرح براندي في جملة واحدة واضحة", "أقدر أثبّت شكل شخصيتي وتعبيراتها في Model Sheet", "أقدر ألتزم بنظام حركة ثابت بدل ذوق كل مرة", "أقدر أنقل رسم من Illustrator لتحريك في AE بطبقات منظمة"], "quiz": [["البراند يعني لوجو؟", "لأ، البراند هو الوعد والإحساس اللي الناس تفتكرك بيه."], ["Model Sheet فايدتها إيه؟", "تثبيت شكل الشخصية ونسبها وتعبيراتها من حلقة لحلقة."], ["Motion Tokens يعني إيه؟", "قيم حركة ثابتة (مدد ومنحنيات) تحول ستايلك من ذوق لنظام."]], "portfolio": "صفحة هوية + Model Sheet شخصية + ريلين بنفس الهوية."}, {"out": ["لغة سينمائية: أحجام لقطات وتكوين وحركة كاميرا", "نظريات مونتاج تطبقها بوعي مش بالصدفة", "قرارات قص مبنية على معايير واضحة"], "boss": "اعمل مشهد تعليمي 30 ثانية بثلاث أحجام لقطة على الأقل، قصّة كوليشوف واحدة، وحركة كاميرا مقصودة، واكتب تبرير كل قرار في سطر.", "criteria": ["أقدر أختار حجم اللقطة حسب الإحساس المطلوب", "أقدر أطبق تأثير كوليشوف وأشرح نتيجته", "أقدر أقيّم أي قصّة بمعايير والتر ميرش الستة", "أقدر أحلل مشهد فيلم وأسمي نظرية المونتاج الشغالة فيه"], "quiz": [["تأثير كوليشوف بيقول إيه؟", "معنى اللقطة بيتغير حسب اللقطة اللي بعدها، مش من اللقطة لوحدها."], ["أهم معيار عند ميرش؟", "الإحساس والعاطفة أولًا، قبل الاستمرارية والتقنية."], ["اللقطة القريبة بتستخدم إمتى؟", "لما الإحساس أو التفصيلة أهم من المكان."]], "portfolio": "مشهد بلغة سينمائية واعية + ورقة تبرير قرارات المونتاج."}, {"out": ["إدارة ألوان وACES من غير مفاجآت تصدير", "3D وVFX وبارتيكلز ببدائل مجانية ومدفوعة", "تسليم وQC وأرشفة بمعايير احترافية"], "boss": "مشروع تسليم كامل: عنصر 3D أو بارتيكلز في مشهد تعليمي، إدارة ألوان مظبوطة، QC Checklist كاملة، وتسليم بمواصفات منصتين وأرشفة 3-2-1.", "criteria": ["أقدر أظبط Color Management وأتوقع نتيجة التصدير", "أقدر أعمل محاكاة أو بارتيكلز وأصلح انفجارها", "أقدر أمشي على QC Checklist قبل أي تسليم", "أقدر أنظم وأرشف مشروع بحيث ألاقيه بعد سنة"], "quiz": [["ACES فايدته إيه؟", "مساحة لونية موحدة تخلي النتيجة متوقعة بين البرامج والشاشات."], ["QC يعني إيه؟", "فحص جودة أخير: صوت وكابشن ومواصفات وأخطاء قبل التسليم."], ["قاعدة 3-2-1 للأرشفة؟", "3 نسخ، على وسيطين مختلفين، وواحدة بره مكانك."]], "portfolio": "مشهد 3D/VFX مسلّم بمواصفات منصتين + تشيك ليست QC بتاعتك."}, {"out": ["مساحات لونية وScopes تقرأها بالأرقام", "إضاءة وتصوير وش احترافي حتى بالموبايل", "تصدير HDR وSDR بقرار واعي"], "boss": "صوّر ولوّن مقطع Talking Head كامل: إضاءة واحدة مدروسة، تصحيح بشرة على الـScopes وخط الجلد، وتصدير تقارن فيه SDR وHDR على موبايلك.", "criteria": ["أقدر أقرأ Waveform وVectorscope قبل التلوين", "أقدر أظبط لون بشرة على خط الجلد", "أقدر أضيء وشي بإضاءة واحدة أو شباك بنتيجة سينمائية", "أقدر أقرر بين HDR وSDR حسب المنصة والمحتوى"], "quiz": [["الـScopes أحسن من العين ليه؟", "لأنها أرقام ثابتة، والعين بتتخدع بإضاءة الشاشة والمكان."], ["خط الجلد على الـVectorscope؟", "خط مرجعي يقرب منه لون البشرة الطبيعي مهما اختلفت درجتها."], ["عمق الميدان بيتحكم فيه إيه؟", "فتحة العدسة والبعد عن الكاميرا والبعد البؤري."]], "portfolio": "مقطع Talking Head مضاء وملون بالأرقام + مقارنة تصدير SDR/HDR."}, {"out": ["ستوري بورد كامل قبل التنفيذ", "أنيمانيك يختبر الإيقاع قبل المونتاج", "تخطيط نسخ كل منصة من أول يوم"], "boss": "خطط ريل دقيقة كامل على ورق: 8-14 لوحة ستوري بورد فيها وقت وصورة وحركة ونص وصوت، وبعدين أنيمانيك سريع قبل التنفيذ الحقيقي.", "criteria": ["أقدر أرسم ستوري بورد مفهوم لغيري مش ليا بس", "أقدر أبني أنيمانيك يختبر الإيقاع قبل الشغل التقيل", "أقدر أحدد زاوية كاميرا كل لوحة بقصد", "أقدر أخطط نسخ المنصات من مرحلة السكريبت"], "quiz": [["الستوري بورد بيوفر إيه؟", "قرارات ووقت تنفيذ، لأن الغلطة على ورق أرخص من الغلطة في التايملاين."], ["الأنيمانيك يعني إيه؟", "نسخة متحركة خشنة من الستوري بورد بتوقيت حقيقي لاختبار الإيقاع."], ["لوحة الستوري بورد فيها إيه؟", "وقت وصورة وحركة ونص وصوت لكل مشهد."]], "portfolio": "ستوري بورد ريل كامل + الأنيمانيك بتاعه جنب الناتج النهائي."}, {"out": ["أدوات متقدمة: Mocha وMOGRT وDynamic Link صح", "ريجينج وتعبيرات وجه بمستوى أعلى", "بلجنز وأتمتة تختصر شغل متكرر"], "boss": "ابنِ قالب MOGRT واحد تعدله في Premiere من غير فتح AE، وطبّق تقنية متقدمة واحدة (تتبع Mocha أو ريجينج أو تعبيرات وجه) في ريل فعلي.", "criteria": ["أقدر أبني قالب MOGRT قابل لإعادة الاستخدام", "أقدر أقرر بين Dynamic Link وRender and Replace", "أقدر أستخدم Proxies لفوتيج تقيل من غير ما المشروع ينهار", "أقدر أختار بلجنز مجانية مفيدة بدل تكديس أدوات"], "quiz": [["MOGRT فايدته إيه؟", "قالب موشن تعدل نصه وألوانه في Premiere من غير فتح AE."], ["Render and Replace إمتى؟", "لما الكومبوزيشن تقيل وبيبطأ المشروع، تستبدله بريندر ثابت."], ["الـProxies بتعمل إيه؟", "نسخ خفيفة للتحرير السريع والناتج النهائي من الأصل التقيل."]], "portfolio": "قالب MOGRT من صنعك + ريل مستخدم فيه تقنية متقدمة واحدة."}, {"out": ["عين مصمم: تسلسل بصري وتكوين وألوان وخطوط", "مبادئ أنيميشن تطبقها على شخصيتك", "نص يقرأ على موبايل من أول نظرة"], "boss": "أعد تصميم ريل قديم بعين مصمم: تكوين وتسلسل بصري ونظرية ألوان وخط عربي مختار بوعي ومبدأ أنيميشن واحد واضح، وقارن قبل/بعد.", "criteria": ["أقدر أحلل أي كادر: تسلسل بصري وتكوين وألوان", "أقدر أطبق مبادئ الأنيميشن الـ12 على حركة واحدة", "أقدر أختار خط عربي وأشرح شخصيته وسبب اختياره", "أقدر أخلي النص يقرأ على موبايل من مسافة دراع"], "quiz": [["Squash and Stretch بيدي إيه؟", "إحساس وزن ومرونة وحياة للحركة."], ["التسلسل البصري بيتبني بإيه؟", "الحجم والتباين والمكان واللون، الأهم يتشاف الأول."], ["نظرية الألوان العملية للريل؟", "باليتة محدودة وتباين واضح بين النص والخلفية."]], "portfolio": "إعادة تصميم ريل قديم مع مقارنة قبل/بعد وتحليل قراراتك."}, {"out": ["تغذية بصرية أسبوعية منظمة مش سكرول عشوائي", "تفكيك قرارات تصميم المحترفين", "تقديم شغلك كدراسات حالة"], "boss": "اختار مشروع موشن من Behance وفككه: 3 قرارات تصميم، إيه اللي شد عينك وليه، وبعدين طبّق قرار واحد منه في ريل عندك.", "criteria": ["أقدر أفكك أي مشروع محترف لثلاث قرارات واضحة", "أقدر أميز بين الإلهام والتقليد الأعمى", "أقدر أقدم شغلي كدراسة حالة فيها Breakdown", "أقدر أستخدم دروس المنصات السريعة للإلهام مش كمنهج"], "quiz": [["دراسة الحالة بتفرق عن عرض الشغل إزاي؟", "بتوري التفكير والقرارات مش الناتج بس، وده اللي بيجيب عملاء."], ["ليه دليل تعليقات TikTok أضعف؟", "لأن التقييم هناك أسرع وأقل تفصيلًا، فخده إلهام مش منهج."], ["التغذية البصرية بتتحول لمهارة إمتى؟", "لما تفكك قرار وتطبقه بإيدك، مش لما تحفظ صور."]], "portfolio": "تفكيك مكتوب لمشروع محترف + ريل طبقت فيه قرار واحد منه."}, {"out": ["مصادر من كل المنصات واللغات مش يوتيوب بس", "تعلم بالصورة حتى لو اللغة مختلفة", "حكم على جودة الدرس من التعليقات مش المشاهدات"], "boss": "اختار درس من منصة أو لغة غير معتادة ليك، نفّذ تقنيته كاملة في مشهد عندك، واكتب إيه اللي فهمته من الصورة بس.", "criteria": ["أقدر أتعلم تقنية من درس بلغة ما أعرفهاش بالصورة", "أقدر أحكم على درس من تعليقاته وملفاته مش عنوانه", "أقدر ألاقي كنوز صغيرة بره يوتيوب الإنجليزي", "أقدر أطبق تقنية من أي منصة على ستايلي الخاص"], "quiz": [["الدرس الجيد علامته إيه؟", "تعليقات بتقول فهمت وطبقت، مش بس مشاهدات عالية."], ["ليه توسع دايرة البحث؟", "لأن الكنوز المخفية غالبًا بره القنوات المشهورة واللغة الواحدة."], ["تتعلم من غير لغة إزاي؟", "بتتبع الصورة والخطوات وملفات المشروع خطوة خطوة."]], "portfolio": "مشهد منفذ بتقنية من مصدر غير معتاد + ملاحظاتك عن التجربة."}, {"out": ["تقنيات كابشن وتيلوب يابانية لعرض المعلومة", "إنفوجرافيك أنيميشن منظم", "دروس عميقة حتى لو طويلة، بتقسيم واعي"], "boss": "اعمل ريل معلومة بستايل التيلوب الياباني: كابشن غني منظم، إنفوجرافيك بيتبني خطوة خطوة، وعناصر ما تزحمش الكادر.", "criteria": ["أقدر أبني كابشن غني منظم من غير زحمة", "أقدر أعرض معلومة بإنفوجرافيك بيتبني تدريجيًا", "أقدر أقسم درس طويل لأجزاء وأطبق كل جزء", "أقدر أنقل تقنية آسيوية لستايل عربي من غير نسخ أعمى"], "quiz": [["التيلوب الياباني سر قوته إيه؟", "نص غني منظم بصريًا بيشرح وبيشد العين في نفس الوقت."], ["الإنفوجرافيك بيتبني تدريجيًا ليه؟", "عشان المشاهد يمشي مع المعلومة خطوة خطوة ما يتوهش."], ["درس 100 دقيقة تتعامل معاه إزاي؟", "تقسمه أجزاء وتطبق كل جزء قبل اللي بعده."]], "portfolio": "ريل معلومة بستايل تيلوب وإنفوجرافيك متبني تدريجيًا."}, {"out": ["إثبات احتراف بمشروعات كاملة مش شهادات فرجة", "تنوع: تعليمي ووثائقي وشخصية وعميل وهمي", "بورتفوليو يعرض التفكير مش الناتج بس"], "boss": "نفّذ مشروعات التخرج الخمسة كلها: ريل تعليمي، ريل وثائقي، ريل شخصية بريجينج، ريل عميل وهمي بعقد ومراجعتين، وشوريل مع صفحة Behance.", "criteria": ["أقدر أنفذ ريل تعليمي كامل بهوك وكابشن وشخصية وساوند", "أقدر أنفذ ريل وثائقي بكولاج ومقارنات", "أقدر أنفذ ريل شخصية بريجينج وLip Sync بسيط", "أقدر أدير شغل عميل من البريف للتسليم والأرشفة"], "quiz": [["مشروع التخرج بيفرق عن الدرس إزاي؟", "بيجمع مهارات كتير في ناتج واحد يثبت إنك تقدر تشتغل بجد."], ["العميل الوهمي فايدته إيه؟", "تتدرب على البريف والعقد والمراجعات والتسليم من غير مخاطرة حقيقية."], ["صفحة Behance القوية فيها إيه؟", "تفكيك قرارات 3 مشروعات، مش صور نهائية بس."]], "portfolio": "المشروعات الخمسة + شوريل وصفحة Behance بتفكيك 3 مشروعات."}, {"out": ["قرار شراء واعي: إمتى المدفوع يستاهل وإمتى المجاني يكفي", "تقييم كورس من طلابه وتقييماته ومراجعاته", "استخراج أقصى قيمة من أي كورس تشتريه"], "boss": "قيّم 3 كورسات مدفوعة من المرحلة دي بجدول مقارنة (طلاب، تقييم، مراجعات، احتياجك الفعلي)، واختار واحد بس أو قرر إن المجاني يكفيك دلوقتي، مع خطة تطبيق لو اشتريت.", "criteria": ["أقدر أقيم كورس من أرقامه ومراجعاته مش إعلانه", "أقدر أحدد فجوة مهارية واحدة المدفوع يسدها فعلًا", "أقدر أخطط تطبيق أي كورس على مشروع حقيقي", "أقدر أقول لأ لشراء مش محتاجه دلوقتي"], "quiz": [["تقييم 5.0 من 7 مراجعات يعني إيه؟", "دليل محدود، العينة صغيرة فما تبنيش قرار شراء عليه لوحده."], ["تشتري كورس إمتى؟", "لما عندك فجوة محددة وخطة تطبيق فورية، مش لجمع كورسات."], ["المجاني يكفي إمتى؟", "لما دروسه بتغطي مهارتك وبتطبق بإيدك فعلًا."]], "portfolio": "جدول مقارنة كورسات وقرار شراء مبرر + خطة تطبيق."}];
+
+/* ===== state (in-memory; saved into downloaded HTML / exported JSON) ===== */
+const blank = () => ({ watched:{}, applied:{}, notes:{}, challenges:{}, focusSessions:0, flashKnown:0,
+  mastery:{ boss:{}, criteria:{}, quiz:{} } });
+function normalizeState() {
+  if (!state.mastery || typeof state.mastery !== "object") state.mastery = { boss:{}, criteria:{}, quiz:{} };
+  ["boss","criteria","quiz"].forEach((k) => { if (!state.mastery[k]) state.mastery[k] = {}; });
+}
+let state = blank();
+try {
+  const saved = window.__SAVED_STATE__;
+  if (saved && typeof saved === "object") state = Object.assign(blank(), saved);
+} catch (e) { /* fresh start */ }
+normalizeState();
+
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
+const byId = {};
+LESSONS.forEach((l) => { byId[l.id] = l; });
+
+/* ===== toast + confetti ===== */
+let toastTimer = null;
+function toast(msg) {
+  $("#toast-text").textContent = msg;
+  $("#toast").classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => $("#toast").classList.remove("show"), 2600);
+}
+const cvs = $("#confetti"), ctx = cvs.getContext("2d");
+let particles = [], confettiRunning = false;
+function sizeCanvas() { cvs.width = innerWidth; cvs.height = innerHeight; }
+addEventListener("resize", sizeCanvas); sizeCanvas();
+function confetti() {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const colors = ["#ffd60a", "#2dd4bf", "#f43f5e", "#7c5cff", "#60a5fa"];
+  for (let i = 0; i < 90; i++) {
+    particles.push({
+      x: innerWidth / 2 + (Math.random() - .5) * innerWidth * .5,
+      y: innerHeight * .72,
+      vx: (Math.random() - .5) * 11, vy: -(7 + Math.random() * 8),
+      s: 5 + Math.random() * 7, r: Math.random() * Math.PI,
+      vr: (Math.random() - .5) * .3, c: colors[i % colors.length], life: 1
+    });
+  }
+  if (!confettiRunning) { confettiRunning = true; requestAnimationFrame(confettiTick); }
+}
+function confettiTick() {
+  ctx.clearRect(0, 0, cvs.width, cvs.height);
+  particles = particles.filter((p) => p.life > 0 && p.y < innerHeight + 30);
+  particles.forEach((p) => {
+    p.x += p.vx; p.y += p.vy; p.vy += .32; p.r += p.vr; p.life -= .008;
+    ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r);
+    ctx.globalAlpha = Math.max(p.life, 0); ctx.fillStyle = p.c;
+    ctx.fillRect(-p.s / 2, -p.s / 2, p.s, p.s * .62); ctx.restore();
+  });
+  if (particles.length) requestAnimationFrame(confettiTick);
+  else { confettiRunning = false; ctx.clearRect(0, 0, cvs.width, cvs.height); }
+}
+
+/* ===== XP / levels / stats ===== */
+function challengeXp(id) {
+  if (id.startsWith("daily-")) return 40;
+  if (id.startsWith("weekly-")) return 120;
+  const c = CHALLENGES.find((x) => x.id === id);
+  return c ? c.xp : 0;
+}
+function stageMastered(i) {
+  return !!state.mastery.boss[i] &&
+    MASTERY[i].criteria.every((_, j) => state.mastery.criteria[i + "-" + j]);
+}
+function stats() {
+  const watched = LESSONS.filter((l) => state.watched[l.id]).length;
+  const applied = LESSONS.filter((l) => state.applied[l.id]).length;
+  const free = LESSONS.filter((l) => !l.paid);
+  const appliedFree = free.filter((l) => state.applied[l.id]).length;
+  const chDone = Object.keys(state.challenges).filter((k) => state.challenges[k]);
+  const bossDone = Object.keys(state.mastery.boss).filter((k) => state.mastery.boss[k]).length;
+  const critDone = Object.keys(state.mastery.criteria).filter((k) => state.mastery.criteria[k]).length;
+  const quizDone = Object.keys(state.mastery.quiz).filter((k) => state.mastery.quiz[k]).length;
+  const mastered = MASTERY.filter((m, i) => stageMastered(i)).length;
+  const xp = watched * 10 + applied * 25 + chDone.reduce((a, id) => a + challengeXp(id), 0) +
+    state.focusSessions * 15 + bossDone * 200 + critDone * 10 + quizDone * 5;
+  const deepApplied = LESSONS.filter((l) => l.stage >= 14 && l.stage <= 18 && state.applied[l.id]).length;
+  return { watched, applied, freeTotal: free.length, appliedFree, chDone: chDone.length, xp, deepApplied,
+           bossDone, critDone, quizDone, mastered,
+           pct: free.length ? Math.round(appliedFree / free.length * 100) : 0 };
+}
+function levelOf(xp) {
+  let idx = 0;
+  LEVELS.forEach((l, i) => { if (xp >= l.xp) idx = i; });
+  const cur = LEVELS[idx], next = LEVELS[idx + 1] || null;
+  return { level: idx + 1, title: cur.title, next,
+           frac: next ? (xp - cur.xp) / (next.xp - cur.xp) : 1 };
+}
+function renderStats() {
+  const s = stats(), lv = levelOf(s.xp);
+  $("#stat-lessons").textContent = LESSONS.length;
+  $("#stat-applied").textContent = s.applied;
+  $("#stat-watched").textContent = s.watched;
+  $("#stat-challenges").textContent = s.chDone;
+  $("#level-num").textContent = lv.level;
+  $("#level-title").textContent = lv.title;
+  $("#level-ring").style.setProperty("--p", Math.round(lv.frac * 100));
+  $("#xp-num").textContent = s.xp;
+  $("#xp-bar").style.width = Math.round(lv.frac * 100) + "%";
+  $("#xp-next").textContent = lv.next
+    ? "فاضل " + (lv.next.xp - s.xp) + " XP وتوصل لمستوى «" + lv.next.title + "»"
+    : "وصلت لأعلى مستوى، يا أسطورة";
+  $("#progress-line").textContent =
+    "طبّقت " + s.appliedFree + " من " + s.freeTotal + " درس مجاني (" + s.pct + "٪)، وأتقنت " + s.mastered +
+    " من " + MASTERY.length + " مرحلة (Boss + معايير خروج). الفرجة 10 XP، التطبيق 25، معيار الخروج 10، والـBoss 200 XP.";
+  $("#ch-xp-total").textContent = "مجموع XP التحديات: " +
+    Object.keys(state.challenges).filter((k) => state.challenges[k]).reduce((a, id) => a + challengeXp(id), 0);
+  $("#focus-count").textContent = state.focusSessions
+    ? "خلصت " + state.focusSessions + " جلسة تركيز لحد دلوقتي. كمّل!" : "أول جلسة تركيز ليها 15 XP.";
+  $("#flash-count").textContent = state.flashKnown
+    ? "افتكرت تطبيق " + state.flashKnown + " درس من غير ما تقلب الكارت." : "";
+  renderBadges(s);
+}
+
+/* ===== achievements ===== */
+const BADGES = [
+  { icon:"✂", name:"أول قصّة", desc:"اتفرج على أول درس", test:(s) => s.watched >= 1 },
+  { icon:"✋", name:"إيدك اشتغلت", desc:"طبّق أول درس", test:(s) => s.applied >= 1 },
+  { icon:"🔥", name:"سخّنت", desc:"طبّق 5 دروس", test:(s) => s.applied >= 5 },
+  { icon:"🎬", name:"صانع ريلز", desc:"طبّق 15 درس", test:(s) => s.applied >= 15 },
+  { icon:"👁", name:"عين بتشوف", desc:"اتفرج على 30 درس", test:(s) => s.watched >= 30 },
+  { icon:"⚑", name:"بتاع تحديات", desc:"خلّص 5 تحديات", test:(s) => s.chDone >= 5 },
+  { icon:"◎", name:"تركيز حقيقي", desc:"خلّص 3 جلسات تركيز", test:() => state.focusSessions >= 3 },
+  { icon:"🏆", name:"مرحلة متقنة", desc:"أتقن مرحلة كاملة: Boss + كل معايير الخروج", test:(s) => s.mastered >= 1 },
+  { icon:"🐉", name:"قاهر الـBoss", desc:"خلّص 5 مشروعات Boss", test:(s) => s.bossDone >= 5 },
+  { icon:"⭐", name:"نص الطريق", desc:"طبّق نص المسار المجاني", test:(s) => s.pct >= 50 },
+  { icon:"🧠", name:"عمق احترافي", desc:"طبّق 10 دروس من مراحل الاحتراف العميق 14–18", test:(s) => s.deepApplied >= 10 },
+  { icon:"👑", name:"الاحتراف", desc:"طبّق المسار المجاني كله", test:(s) => s.pct >= 100 }
+];
+let unlockedBefore = new Set();
+function renderBadges(s) {
+  $("#badges").innerHTML = BADGES.map((b) => {
+    const un = b.test(s);
+    return '<div class="badge' + (un ? " unlocked" : "") + '"><span class="medal">' + b.icon +
+      '</span><span><b>' + esc(b.name) + '</b><span>' + esc(b.desc) + "</span></span></div>";
+  }).join("");
+  BADGES.forEach((b) => {
+    if (b.test(s) && !unlockedBefore.has(b.name)) {
+      unlockedBefore.add(b.name);
+      if (unlockedBefore.size > 1 || s.xp > 0) toast("إنجاز جديد: " + b.name + " " + b.icon);
+    }
+  });
+}
+
+/* ===== daily / weekly challenges ===== */
+function dailyChallenge(now) {
+  now = now || new Date();
+  const dayNum = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000);
+  const item = DAILY_POOL[((dayNum % DAILY_POOL.length) + DAILY_POOL.length) % DAILY_POOL.length];
+  const key = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0") + "-" + String(now.getDate()).padStart(2, "0");
+  return Object.assign({}, item, { id: "daily-" + key, xp: 40 });
+}
+function weeklyChallenge(now) {
+  now = now || new Date();
+  const d = new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()));
+  const day = d.getUTCDay() || 7;
+  d.setUTCDate(d.getUTCDate() + 4 - day);
+  const yearStart = Date.UTC(d.getUTCFullYear(), 0, 1);
+  const week = Math.ceil(((d.getTime() - yearStart) / 86400000 + 1) / 7);
+  const item = WEEKLY_POOL[(d.getUTCFullYear() * 53 + week) % WEEKLY_POOL.length];
+  return Object.assign({}, item, { id: "weekly-" + d.getUTCFullYear() + "-w" + week, xp: 120 });
+}
+function challengeCardHTML(c, label) {
+  const done = !!state.challenges[c.id];
+  return '<span class="chip coral">' + label + '</span> <span class="chip">' + esc(c.tag) + '</span> ' +
+    '<span class="chip">⏱ ' + c.mins + ' دقيقة</span> <span class="chip xp">+' + c.xp + ' XP</span>' +
+    "<h3>" + esc(c.title) + '</h3><p class="desc">' + esc(c.desc) + "</p>" +
+    '<div class="row"><button class="btn small" type="button" data-challenge="' + esc(c.id) +
+    '" aria-pressed="' + done + '">' + (done ? "✓ خلصته، عاش!" : "خلصته بإيدي ✓") + "</button></div>";
+}
+function renderChallenges() {
+  const daily = dailyChallenge(), weekly = weeklyChallenge();
+  $("#daily-card").innerHTML = challengeCardHTML(daily, "⚑ تحدي النهاردة");
+  $("#daily-card-2").innerHTML = challengeCardHTML(daily, "⚑ تحدي النهاردة");
+  $("#weekly-card").innerHTML = challengeCardHTML(weekly, "🏁 تحدي الأسبوع");
+  $("#challenge-grid").innerHTML = CHALLENGES.map((c) => {
+    const done = !!state.challenges[c.id];
+    return '<article class="card challenge' + (done ? " done" : "") + '">' +
+      '<div class="row"><span class="chip teal">' + esc(c.tag) + '</span><span class="chip">⏱ ' + c.mins +
+      ' د</span><span class="chip xp">+' + c.xp + ' XP</span></div>' +
+      "<h3>" + esc(c.title) + "</h3><p>" + esc(c.desc) + "</p>" +
+      '<button class="btn small" type="button" data-challenge="' + esc(c.id) + '" aria-pressed="' + done + '">' +
+      (done ? "✓ خلصته" : "خلصته بإيدي ✓") + "</button></article>";
+  }).join("");
+}
+document.addEventListener("click", (e) => {
+  const btn = e.target.closest("[data-challenge]");
+  if (!btn) return;
+  const id = btn.getAttribute("data-challenge");
+  state.challenges[id] = !state.challenges[id];
+  if (state.challenges[id]) { confetti(); toast("تحدي خلص! +" + challengeXp(id) + " XP ⚑"); }
+  renderChallenges(); renderStats();
+});
+
+/* ===== next lesson ===== */
+function nextLesson() {
+  return LESSONS.find((l) => !l.paid && !state.applied[l.id]) || LESSONS.find((l) => !state.applied[l.id]) || null;
+}
+function renderNext() {
+  const l = nextLesson(), box = $("#next-lesson-card");
+  if (!l) {
+    box.innerHTML = '<span class="chip xp">🏆</span><h3>خلصت المسار كله!</h3>' +
+      '<p class="desc">طبّقت كل الدروس. دلوقتي مشروعات التخرج والشوريل هم إثبات الاحتراف الحقيقي.</p>';
+    return;
+  }
+  box.innerHTML = '<span class="chip teal">▸ درس النهاردة</span> <span class="chip">' + esc(STAGES[l.stage]) + "</span>" +
+    "<h3>" + esc(l.title) + '</h3><p class="desc"><b>' + esc(l.creator) + "</b> — " + esc(l.meta) + "</p>" +
+    (l.practice ? '<p class="desc" style="margin-top:8px"><b>التطبيق:</b> ' + esc(l.practice) + "</p>" : "") +
+    '<div class="row">' +
+    (l.url ? '<a class="btn small primary" href="' + esc(l.url) + '" target="_blank" rel="noopener">افتح الدرس ↗</a>' : "") +
+    '<button class="btn small" type="button" id="goto-next">علّم عليه في القائمة ↓</button></div>';
+  const go = $("#goto-next");
+  if (go) go.addEventListener("click", () => gotoLesson(l.id));
+}
+function gotoLesson(id) {
+  $("#f-search").value = ""; $("#f-stage").value = ""; $("#f-platform").value = ""; $("#f-status").value = ""; $("#f-size").value = "";
+  renderLessons();
+  const el = document.getElementById("lesson-" + id);
+  if (el) {
+    el.scrollIntoView({ behavior: "smooth", block: "center" });
+    el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash");
+  }
+}
+$("#start-btn").addEventListener("click", () => {
+  const l = nextLesson();
+  if (l) gotoLesson(l.id); else toast("خلصت كل الدروس، يا وحش 🏆");
+});
+
+/* ===== lessons ===== */
+function lessonHTML(l) {
+  const watched = !!state.watched[l.id], applied = !!state.applied[l.id];
+  const links = (l.links && l.links.length)
+    ? '<p class="note">' + l.links.map((x) => '<a href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(x.label) + " ↗</a>").join(" · ") + "</p>"
+    : "";
+  return '<article class="card lesson' + (applied ? " applied" : "") + '" id="lesson-' + esc(l.id) + '">' +
+    '<div class="top">' +
+      (l.num ? '<span class="chip xp">درس ' + l.num + "</span>" : "") +
+      '<span class="chip">' + esc(l.platform) + "</span>" +
+      (l.paid ? '<span class="chip coral">مدفوع اختياري</span>' : '<span class="chip teal">مجاني</span>') +
+      (l.big ? '<span class="chip big">⭐ كبير بإجماع الآراء</span>' : "") +
+      (applied ? '<span class="chip teal">✓ طبّقته</span>' : watched ? '<span class="chip">👁 اتفرجت</span>' : "") +
+    "</div>" +
+    '<div><span class="creator">' + esc(l.creator) + '</span> <span class="meta">— ' + esc(l.meta) + "</span></div>" +
+    "<h4>" + (l.url
+      ? '<a href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(l.title) + " ↗</a>"
+      : esc(l.title)) + "</h4>" +
+    (l.note ? '<p class="note">' + esc(l.note) + "</p>" : "") + links +
+    (l.practice ? '<div class="practice"><b>التطبيق:</b> ' + esc(l.practice) + "</div>" : "") +
+    '<div class="actions">' +
+      '<button class="btn small" type="button" data-toggle="watched" data-id="' + esc(l.id) + '" aria-pressed="' + watched + '">' +
+        (watched ? "✓ اتفرجت" : "👁 اتفرجت") + "</button>" +
+      '<button class="btn small" type="button" data-toggle="applied" data-id="' + esc(l.id) + '" aria-pressed="' + applied + '">' +
+        (applied ? "✓ طبّقت بإيدي" : "✋ طبّقت بإيدي") + "</button>" +
+    "</div>" +
+    "<details><summary>ملاحظتي على الدرس</summary>" +
+      '<textarea data-note="' + esc(l.id) + '" placeholder="إيه أهم حاجة طلعت بيها؟ إيه اللي هتجرّبه في الريل الجاي؟">' +
+      esc(state.notes[l.id] || "") + "</textarea></details>" +
+    "</article>";
+}
+const masteryOpen = new Set();
+function masteryHTML(i) {
+  const m = MASTERY[i], boss = !!state.mastery.boss[i], mastered = stageMastered(i);
+  const critCount = m.criteria.filter((_, j) => state.mastery.criteria[i + "-" + j]).length;
+  const status = mastered
+    ? '<span class="chip xp">🏆 مرحلة متقنة</span>'
+    : '<span class="chip">' + (boss ? "✓ Boss خلص" : "Boss لسه") + " · معايير الخروج " + critCount + "/" + m.criteria.length + "</span>";
+  return '<details class="card mastery" data-mastery="' + i + '"' + (masteryOpen.has(i) ? " open" : "") + ">" +
+    "<summary>🎯 إتقان المرحلة — خبرة حقيقية مش فرجة " + status + "</summary>" +
+    '<div class="mastery-grid">' +
+      "<div><h5>هتطلع بإيه</h5><ul>" + m.out.map((x) => "<li>" + esc(x) + "</li>").join("") + "</ul>" +
+      '<h5 style="margin-top:14px">قطعة البورتفوليو</h5><p style="color:var(--muted)">' + esc(m.portfolio) + "</p></div>" +
+      '<div class="boss-box"><h5>🐉 مشروع Boss — إثبات الإتقان (+200 XP)</h5><p>' + esc(m.boss) + "</p>" +
+      '<div class="row" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">' +
+      '<button class="btn small primary" type="button" data-boss="' + i + '" aria-pressed="' + boss + '">' +
+      (boss ? "✓ الـBoss خلص، عاش!" : "خلصت الـBoss بإيدي ✓") + "</button></div></div>" +
+      "<div><h5>معايير الخروج — أقدر أعمل ده من غير ما أرجع للدرس (+10 XP لكل معيار)</h5>" +
+      '<div class="crit">' + m.criteria.map((c, j) => {
+        const done = !!state.mastery.criteria[i + "-" + j];
+        return '<button type="button" data-criterion="' + i + "-" + j + '" aria-pressed="' + done + '">' +
+          '<span class="box">' + (done ? "✓" : "") + "</span><span>" + esc(c) + "</span></button>";
+      }).join("") + "</div></div>" +
+      "<div><h5>اختبار ذاتي سريع — جاوب في دماغك وبعدين اكشف (+5 XP)</h5>" +
+      m.quiz.map((qa, j) => {
+        const known = !!state.mastery.quiz[i + "-" + j];
+        return '<div class="quiz-q"><b>' + (j + 1) + ". " + esc(qa[0]) + "</b>" +
+          '<p class="ans" hidden>' + esc(qa[1]) + "</p>" +
+          '<div class="row"><button class="btn small" type="button" data-quiz-reveal>اكشف الإجابة</button>' +
+          '<button class="btn small" type="button" data-quiz-known="' + i + "-" + j + '" aria-pressed="' + known + '">' +
+          (known ? "✓ عرفتها" : "عرفتها ✓") + "</button></div></div>";
+      }).join("") + "</div>" +
+    "</div>" +
+    '<p class="fineprint">المرحلة ما بتتحسبش متقنة إلا بمشروع الـBoss وكل معايير الخروج مع بعض.</p>' +
+    "</details>";
+}
+function renderLessons() {
+  const q = $("#f-search").value.trim().toLowerCase();
+  const stage = $("#f-stage").value, platform = $("#f-platform").value, status = $("#f-status").value, size = $("#f-size").value;
+  const match = (l) => {
+    if (stage !== "" && l.stage !== Number(stage)) return false;
+    if (platform && l.platform !== platform) return false;
+    if (size === "big" && !l.big) return false;
+    if (size === "small" && l.big) return false;
+    if (status === "applied" && !state.applied[l.id]) return false;
+    if (status === "watched" && !(state.watched[l.id] && !state.applied[l.id])) return false;
+    if (status === "todo" && (state.watched[l.id] || state.applied[l.id])) return false;
+    if (q) {
+      const hay = (l.creator + " " + l.title + " " + l.meta + " " + (l.note || "") + " " + (l.practice || "") +
+        " " + STAGES[l.stage] + (l.big ? " كبير بإجماع الآراء" : "")).toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  };
+  let html = "", shown = 0;
+  STAGES.forEach((name, i) => {
+    const all = LESSONS.filter((l) => l.stage === i);
+    const list = all.filter(match);
+    if (!list.length) return;
+    shown += list.length;
+    const doneCount = all.filter((l) => state.applied[l.id]).length;
+    const pct = all.length ? Math.round(doneCount / all.length * 100) : 0;
+    html += '<div class="stage"><div class="stage-head"><h3>' + esc(name) + "</h3>" +
+      '<span class="chip">' + doneCount + "/" + all.length + ' طبّقتهم</span>' +
+      (stageMastered(i) ? '<span class="chip xp">🏆 متقنة</span>' : "") +
+      '<div class="bar"><i style="width:' + pct + '%"></i></div></div>' +
+      masteryHTML(i) +
+      '<div class="lessons">' + list.map(lessonHTML).join("") + "</div></div>";
+  });
+  $("#lessons-root").innerHTML = shown ? html
+    : '<div class="empty">مفيش دروس مطابقة للفلتر ده. جرّب توسّع البحث شوية.</div>';
+}
+$("#lessons-root").addEventListener("click", (e) => {
+  const revealBtn = e.target.closest("[data-quiz-reveal]");
+  if (revealBtn) {
+    const ans = revealBtn.closest(".quiz-q").querySelector(".ans");
+    ans.hidden = !ans.hidden;
+    revealBtn.textContent = ans.hidden ? "اكشف الإجابة" : "اخفي الإجابة";
+    return;
+  }
+  const bossBtn = e.target.closest("[data-boss]");
+  const critBtn = e.target.closest("[data-criterion]");
+  const quizBtn = e.target.closest("[data-quiz-known]");
+  if (bossBtn || critBtn || quizBtn) {
+    const y = scrollY;
+    if (bossBtn) {
+      const i = bossBtn.getAttribute("data-boss");
+      state.mastery.boss[i] = !state.mastery.boss[i];
+      if (state.mastery.boss[i]) {
+        confetti();
+        toast(stageMastered(Number(i)) ? "🏆 مرحلة متقنة بالكامل! الـBoss +200 XP" : "الـBoss خلص! +200 XP 🐉 فاضل معايير الخروج");
+      }
+    } else if (critBtn) {
+      const key = critBtn.getAttribute("data-criterion");
+      const i = Number(key.split("-")[0]);
+      const wasMastered = stageMastered(i);
+      state.mastery.criteria[key] = !state.mastery.criteria[key];
+      if (state.mastery.criteria[key] && !wasMastered && stageMastered(i)) {
+        confetti(); toast("🏆 مرحلة متقنة بالكامل! Boss + كل معايير الخروج");
+      } else if (state.mastery.criteria[key]) {
+        toast("معيار خروج اتحقق! +10 XP 🎯");
+      }
+    } else {
+      const key = quizBtn.getAttribute("data-quiz-known");
+      state.mastery.quiz[key] = !state.mastery.quiz[key];
+      if (state.mastery.quiz[key]) toast("إجابة صح من دماغك! +5 XP 🧠");
+    }
+    renderLessons(); renderStats();
+    scrollTo(0, y);
+    return;
+  }
+  const btn = e.target.closest("[data-toggle]");
+  if (!btn) return;
+  const kind = btn.getAttribute("data-toggle"), id = btn.getAttribute("data-id");
+  const y = scrollY;
+  state[kind][id] = !state[kind][id];
+  if (kind === "applied" && state.applied[id]) {
+    state.watched[id] = true;
+    confetti();
+    toast("طبّقته بإيدك! +25 XP ✋");
+  } else if (kind === "watched" && state.watched[id]) {
+    toast("اتفرجت عليه. دلوقتي التطبيق هو اللي بيعلّم 👁");
+  }
+  renderLessons(); renderStats(); renderNext();
+  scrollTo(0, y);
+});
+$("#lessons-root").addEventListener("toggle", (e) => {
+  const d = e.target.closest ? e.target.closest("[data-mastery]") : null;
+  if (!d) return;
+  const i = Number(d.getAttribute("data-mastery"));
+  if (d.open) masteryOpen.add(i); else masteryOpen.delete(i);
+}, true);
+$("#lessons-root").addEventListener("input", (e) => {
+  const ta = e.target.closest("[data-note]");
+  if (ta) state.notes[ta.getAttribute("data-note")] = ta.value;
+});
+["f-search", "f-stage", "f-platform", "f-status", "f-size"].forEach((id) => {
+  document.getElementById(id).addEventListener("input", renderLessons);
+  document.getElementById(id).addEventListener("change", renderLessons);
+});
+
+$$("[data-goto-stage]").forEach((b) => b.addEventListener("click", () => {
+  $("#f-search").value = ""; $("#f-platform").value = ""; $("#f-status").value = ""; $("#f-size").value = "";
+  $("#f-stage").value = b.getAttribute("data-goto-stage");
+  renderLessons();
+  $("#lessons-root").scrollIntoView({ behavior: "smooth", block: "start" });
+}));
+
+/* ===== focus timer ===== */
+const CIRC = 502.65;
+let timerTotal = 25 * 60, timerLeft = timerTotal, timerInt = null;
+function drawTimer() {
+  const m = Math.floor(timerLeft / 60), s = timerLeft % 60;
+  $("#timer-time").textContent = String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+  $("#timer-prog").style.strokeDashoffset = CIRC * (1 - (timerTotal ? timerLeft / timerTotal : 0));
+}
+function beep() {
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    const ac = new AC(), o = ac.createOscillator(), g = ac.createGain();
+    o.connect(g); g.connect(ac.destination);
+    o.frequency.value = 880; g.gain.setValueAtTime(.18, ac.currentTime);
+    g.gain.exponentialRampToValueAtTime(.001, ac.currentTime + 1.1);
+    o.start(); o.stop(ac.currentTime + 1.15);
+  } catch (e) { /* silent */ }
+}
+function stopTimer(label) {
+  clearInterval(timerInt); timerInt = null;
+  $("#timer-toggle").textContent = label || "▶ ابدأ الجلسة";
+}
+$("#timer-presets").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-mins]");
+  if (!b) return;
+  $$("#timer-presets .btn").forEach((x) => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+  stopTimer();
+  timerTotal = timerLeft = Number(b.getAttribute("data-mins")) * 60;
+  drawTimer();
+});
+$("#timer-toggle").addEventListener("click", () => {
+  if (timerInt) { stopTimer("▶ كمّل الجلسة"); return; }
+  if (timerLeft <= 0) timerLeft = timerTotal;
+  $("#timer-toggle").textContent = "⏸ وقّف مؤقتًا";
+  timerInt = setInterval(() => {
+    timerLeft--;
+    drawTimer();
+    if (timerLeft <= 0) {
+      stopTimer("▶ جلسة جديدة");
+      beep(); confetti();
+      state.focusSessions++;
+      toast("جلسة التركيز خلصت! +15 XP ◎ خد استراحة قصيرة");
+      renderStats();
+    }
+  }, 1000);
+});
+$("#timer-reset").addEventListener("click", () => { stopTimer(); timerLeft = timerTotal; drawTimer(); });
+drawTimer();
+
+/* ===== flashcards ===== */
+const flashPool = LESSONS.filter((l) => l.practice);
+let flashLesson = null;
+function newFlash() {
+  flashLesson = flashPool[Math.floor(Math.random() * flashPool.length)];
+  $("#flashcard").classList.remove("flipped");
+  $("#flash-front").innerHTML =
+    '<span class="chip xp">' + esc(STAGES[flashLesson.stage]) + "</span>" +
+    '<div class="q">' + esc(flashLesson.title) + "</div>" +
+    "<p>" + esc(flashLesson.creator) + " — " + esc(flashLesson.meta) + "</p>" +
+    '<p>إيه التطبيق العملي بتاع الدرس ده؟ افتكره قبل ما تقلب.</p>' +
+    '<span class="hint">اضغط الكارت عشان تقلبه ↻</span>';
+  $("#flash-back").innerHTML =
+    '<span class="chip" style="background:rgba(0,0,0,.14);border:0;color:#332a00">التطبيق</span>' +
+    '<div class="q">' + esc(flashLesson.practice) + "</div>" +
+    (flashLesson.note ? "<p>" + esc(flashLesson.note) + "</p>" : "") +
+    '<span class="hint">لو افتكرته، اضغط «عرفتها» ✓</span>';
+}
+$("#flashcard").addEventListener("click", () => $("#flashcard").classList.toggle("flipped"));
+$("#flashcard").addEventListener("keydown", (e) => {
+  if (e.key === "Enter" || e.key === " ") { e.preventDefault(); $("#flashcard").classList.toggle("flipped"); }
+});
+$("#flash-next").addEventListener("click", newFlash);
+$("#flash-know").addEventListener("click", () => {
+  state.flashKnown++;
+  toast("ذاكرتك شغالة! كمّل مراجعة 🃏");
+  renderStats(); newFlash();
+});
+newFlash();
+
+/* ===== practice slot ===== */
+let slotLesson = null, slotBusy = false;
+$("#slot-spin").addEventListener("click", () => {
+  if (slotBusy) return;
+  slotBusy = true;
+  const slot = $("#slot"), title = $("#slot-title"), sub = $("#slot-sub"), open = $("#slot-open");
+  slot.classList.add("spinning"); open.style.display = "none"; sub.textContent = "";
+  let ticks = 0;
+  const iv = setInterval(() => {
+    const l = flashPool[Math.floor(Math.random() * flashPool.length)];
+    title.textContent = l.title;
+    if (++ticks >= 14) {
+      clearInterval(iv);
+      slot.classList.remove("spinning"); slotBusy = false;
+      slotLesson = l;
+      title.textContent = l.practice;
+      sub.textContent = "من درس: " + l.title + " — " + l.creator;
+      if (l.url) { open.href = l.url; open.style.display = ""; }
+      confetti();
+    }
+  }, 85);
+});
+
+/* ===== download / export / import ===== */
+function downloadBlob(blob, name) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+function downloadHTML() {
+  const clone = document.documentElement.cloneNode(true);
+  const saved = clone.querySelector("#saved-state");
+  saved.textContent = "window.__SAVED_STATE__ = " +
+    JSON.stringify(state).replace(/</g, "\\u003c") + ";";
+  clone.querySelectorAll("input, textarea").forEach((el) => { el.removeAttribute("value"); el.textContent = ""; });
+  clone.querySelectorAll("select").forEach((el) => {
+    Array.from(el.options).forEach((o) => o.removeAttribute("selected"));
+  });
+  const toastEl = clone.querySelector("#toast");
+  if (toastEl) toastEl.classList.remove("show");
+  const html = "<!doctype html>\n" + clone.outerHTML;
+  downloadBlob(new Blob([html], { type: "text/html;charset=utf-8" }), "index.html");
+  toast("نزل ملف index.html وتقدمك محفوظ جواه ⇩");
+}
+$("#download-btn").addEventListener("click", downloadHTML);
+$("#download-btn-top").addEventListener("click", downloadHTML);
+$("#export-btn").addEventListener("click", () => {
+  downloadBlob(new Blob([JSON.stringify(state, null, 2)], { type: "application/json" }), "editing-progress.json");
+  toast("صدّرت تقدمك في ملف JSON");
+});
+$("#import-btn").addEventListener("click", () => $("#import-file").click());
+$("#import-file").addEventListener("change", (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  file.text().then((text) => {
+    const data = JSON.parse(text);
+    if (!data || typeof data !== "object" || !("watched" in data)) throw new Error("bad file");
+    state = Object.assign(blank(), data); normalizeState();
+    unlockedBefore = new Set(BADGES.filter((b) => b.test(stats())).map((b) => b.name));
+    renderAll();
+    toast("استوردت تقدمك بنجاح ✓");
+  }).catch(() => toast("الملف ده مش ملف تقدم صالح"));
+  e.target.value = "";
+});
+
+/* ===== hero decoration ===== */
+(function decorate() {
+  const mkWave = (id, seed) => {
+    const box = document.getElementById(id);
+    let html = "";
+    for (let i = 0; i < 56; i++) {
+      const h = 22 + Math.abs(Math.sin(i * .55 + seed)) * 72 + (i % 7 === 0 ? 12 : 0);
+      html += '<i style="height:' + Math.min(h, 100) + '%;animation-delay:' + (i * 45) + 'ms"></i>';
+    }
+    box.innerHTML = html;
+  };
+  mkWave("wave-voice", 1.3); mkWave("wave-sfx", 4.1);
+  $("#keyframes").innerHTML = [4, 18, 33, 47, 62, 78, 92].map((p, i) =>
+    '<i style="left:' + p + '%;animation-delay:' + (i * 260) + 'ms"></i>').join("");
+  const words = ["إيقاع", "هوك", "كابشن كلمة كلمة", "Graph Editor", "ماسك", "تتبع", "ساوند ديزاين",
+    "ألوان", "تايبوجرافي", "ريجينج", "روتوسكوب", "ستوري بورد", "شوريل", "تصدير لكل منصة",
+    "منحنى الاحتفاظ", "هوية بصرية", "لغة سينمائية", "ACES", "Scopes", "إضاءة", "QC قبل التسليم"];
+  const seq = words.map((w) => "<span>" + w + " <b>◆</b></span>").join("");
+  $("#marquee").innerHTML = seq + seq;
+  const t0 = Date.now();
+  setInterval(() => {
+    const el = $("#timecode");
+    if (!el) return;
+    const ms = Date.now() - t0;
+    const f = Math.floor(ms / 1000 * 24) % 24, s = Math.floor(ms / 1000) % 60,
+          m = Math.floor(ms / 60000) % 60, h = Math.floor(ms / 3600000);
+    const p = (n) => String(n).padStart(2, "0");
+    el.textContent = p(h) + ":" + p(m) + ":" + p(s) + ":" + p(f);
+  }, 42);
+})();
+
+/* ===== nav active state + reveal ===== */
+const sections = ["home", "challenges", "focus", "lessons", "publish"];
+const navLinks = $$(".nav a");
+const io = new IntersectionObserver((entries) => {
+  entries.forEach((en) => {
+    if (en.isIntersecting) {
+      en.target.classList.add("visible");
+      if (sections.includes(en.target.id)) {
+        navLinks.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === "#" + en.target.id));
+      }
+    }
+  });
+}, { threshold: .12 });
+sections.forEach((id) => { const el = document.getElementById(id); if (el) io.observe(el); });
+$$(".reveal").forEach((el) => io.observe(el));
+
+/* ===== init ===== */
+function renderAll() {
+  renderStats(); renderChallenges(); renderNext(); renderLessons();
+}
+(function init() {
+  $("#playlist-link").href = PLAYLIST_URL;
+  $("#f-stage").innerHTML = '<option value="">كل المراحل</option>' +
+    STAGES.map((s, i) => '<option value="' + i + '">' + esc(s) + "</option>").join("");
+  const platforms = Array.from(new Set(LESSONS.map((l) => l.platform))).sort();
+  $("#f-platform").innerHTML = '<option value="">كل المنصات</option>' +
+    platforms.map((p) => '<option value="' + esc(p) + '">' + esc(p) + "</option>").join("");
+  unlockedBefore = new Set(BADGES.filter((b) => b.test(stats())).map((b) => b.name));
+  renderAll();
+})();
+
+</script>
+</body>
+</html>
